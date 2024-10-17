@@ -37,3 +37,12 @@ struct Paquet : PaquetProtocol{
         } 
         cartes = carteMelangees 
     }
+
+     func affiche() -> String { // affiche une carte du paquet de cartes 
+        var string : String = ""
+        for i in 0..<self.cartes.count{
+                string += String(self.cartes[i].affiche())
+            }
+            string += "\n"
+        return string
+    }
