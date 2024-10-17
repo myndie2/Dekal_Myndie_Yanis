@@ -22,3 +22,18 @@ struct Paquet : PaquetProtocol{
     }
 
 }
+
+    mutating func melange() {  // algorithme de mélange du paquet de cartes
+        var carteMelangees: [any CarteProcotol] = cartes  
+        for i: Int in 0..<carteMelangees.count { 
+            // Cette ligne génére une valeur aléatoire entre 0 et carteMelangees.count - i
+            let randomInt: Int = Int.random(in: 0..<(carteMelangees.count - i))
+            let j: Int = randomInt
+            // On échange les éléments aux indices i et j  
+            let variable: any CarteProcotol = carteMelangees[i] 
+            carteMelangees[i] = carteMelangees[j] 
+            carteMelangees[j] = variable
+
+        } 
+        cartes = carteMelangees 
+    }
