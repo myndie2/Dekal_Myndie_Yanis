@@ -16,5 +16,18 @@ struct Joueur: JoueurProtocol {
         self.plateauJoueur = Plateau(in:3) 
     }
 
+    // Méthodes
+    // Le joueur choisi une carte dans la défausse des cartes de la partie      Int correspond au numéro de la carte choisi dans      
+    // Pré : 1 < Int < nombre de joueur
+    func choisit(in numero: Int, def: inout [CarteProcotol?]) -> CarteProcotol? {
+        if numero >= 0 && numero < Joueur.NombreJoueurCree{
+            let carte:CarteProcotol? = def[numero] // on prend la valeur dans la défausse.
+            if carte != nil {
+                def[numero] = nil
+            }
+            return carte
+        }else{return nil}
+    }
+
 
 }
