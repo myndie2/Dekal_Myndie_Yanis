@@ -38,6 +38,18 @@ struct Paquet : PaquetProtocol{
         cartes = carteMelangees 
     }
 
+    mutating func distribue( joueur:  inout [JoueurProtocol])  { // Remplissage du plateau de chaque joueur.  Met les cartes restantes dans CartesRestantes.
+        var indexCarte: Int = 0
+        for i in 0..<joueur.count {  
+            for ligne in 0..<joueur[i].plateauJoueur.tableau.count {  
+                for colonne: Int in 0..<joueur[i].plateauJoueur.tableau.count { 
+                    joueur[i].plateauJoueur.tableau[ligne][colonne] = cartes[indexCarte].pose(in: joueur[i])  
+                    indexCarte = indexCarte + 1
+                }
+            }
+        }
+    }
+
      func affiche() -> String { // affiche une carte du paquet de cartes 
         var string : String = ""
         for i in 0..<self.cartes.count{
@@ -46,3 +58,4 @@ struct Paquet : PaquetProtocol{
             string += "\n"
         return string
     }
+
