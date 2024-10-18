@@ -50,6 +50,15 @@ struct Paquet : PaquetProtocol{
         }
     }
 
+    mutating func pioche(in Joueur: JoueurProtocol) -> CarteProcotol { // Fait piocher une carte au joueur   Recrée un tableau de taille différente avec la carte piochée en moins. 
+            let j: Int = Paquet.cartesPosees 
+            if j < cartes.count {
+                cartes[j] = cartes[j].pose(in: Joueur)
+            }
+        return cartes[j]
+        }
+
+
      func affiche() -> String { // affiche une carte du paquet de cartes 
         var string : String = ""
         for i in 0..<self.cartes.count{
