@@ -14,13 +14,6 @@ struct Carte: CarteProcotol{
         self.numeroCarte = Numero_carte
     }
 
-    // Fonction pour retourner la carte    Post :Possiblement vrai que si EstPosé(c) = True
-    mutating func retourne() -> CarteProcotol {
-        precondition(estPose, "La carte doit être posée pour être retournée.")
-        estRetourne = true
-        return self
-    }
-
     // Fonction pour poser la carte
     // on associe le joueur à la carte ou elle est posée Une carte dans la défausse n’est pas considérée comme posée.
     mutating func pose(in joueur: JoueurProtocol?) -> Self {
@@ -30,12 +23,13 @@ struct Carte: CarteProcotol{
         return self
     }
 
-    mutating func defausse() -> Self {
+    // ajoute 1 au nombre de carte défaussé et au nombre de carte retourné. 
+    // Pré : doit être posée et ne peut pas être retourné
+    mutating func defausse() {
         self.estDefausse = true
         self.estRetourne = true
         Paquet.cartesDefaussees += 1
         Paquet.cartesRetournees += 1
-        return self// temp
     }
 
     // Fonction pour afficher la carte
