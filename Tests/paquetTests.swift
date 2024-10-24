@@ -26,3 +26,13 @@ On vérifie chaque méthode.
     }
     
     print(Paquet.cartesPosees) // on vérifie le nombre de cartes posées
+
+// Test de la fonction pioche
+    var p3: PaquetProtocol = Paquet(in: .SIMPLIFIEE)
+    var joueur: [JoueurProtocol] = [JoueurProtocol](repeating: Joueur(in: "Test"), count: 2)
+    var v = p3.pioche(in: joueur[0]) //on pioche une carte
+    print(v.affiche()) // on affiche la carte posée
+    print(Paquet.cartesPosees)  // on affiche le nombre de carte posées
+    for elt in p3.cartes {
+        print(elt.estPose) // on vérifie que la carte est bien marquée comme posée
+    }
