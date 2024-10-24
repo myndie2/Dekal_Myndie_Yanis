@@ -15,4 +15,14 @@ On vérifie chaque méthode.
     p3.melange() 
     print(p3.affiche())
 
+// Test de la fonction distribue
+    var p3: PaquetProtocol = Paquet(in: .SIMPLIFIEE)
+    var joueur: [JoueurProtocol] = [JoueurProtocol](repeating: Joueur(in: "Test"), count: 2)
+    p3.distribue(joueur: &joueur)  // on distribue au joueur
+    print(joueur[0].plateauJoueur.affiche())  // on regarde le plateau d'un des joueur
 
+    for elt in p3.cartes {   // on vérifie que les cartes sont bien marquées comme posées
+    print(elt.estPose)   
+    }
+    
+    print(Paquet.cartesPosees) // on vérifie le nombre de cartes posées
