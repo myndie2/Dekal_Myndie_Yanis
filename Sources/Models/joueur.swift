@@ -30,15 +30,12 @@ struct Joueur: JoueurProtocol {
     }
     
    // La défausse de la partie (quand on choisit une carte de notre plateau, on la met en jeu dans la défausse) 
-    func defausse(in ligne: Int, in colonne: Int) -> CarteProcotol {
+    mutating func defausse(in ligne: Int, in colonne: Int) -> CarteProcotol {
         // défausse la carte choisie
         // Pré : 0 <= ligne,colonne < self.tableau.count et self.tableau[ligne][colonne] != nil
-        // résultat: la carte défaussé 
-        let condition : Bool = 0 <= ligne && ligne < self.plateauJoueur.tableau.count && 0 <= colonne && colonne < self.plateauJoueur.tableau.count
-        if condition {
-
-        }
-        return self.plateauJoueur.tableau[ligne][colonne]!
+        // résultat: la carte défaussé
+        self.plateauJoueur.tableau[ligne][colonne].defausse()
+        return self.plateauJoueur.tableau[ligne][colonne]
     } 
 
 }
