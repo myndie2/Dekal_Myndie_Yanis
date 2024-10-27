@@ -54,7 +54,7 @@ struct Plateau : PlateauProtocol {
     func calculPointPlateau() -> Int {
         //calcule le nombre de point du tableau dans l'état actuel
         // Pré : self.estPlein == true
-        // Res : score : int >= 0
+        // Res : point : int >= 0
         var point: Int = 0
         var tableau_carte_a_annuler = [[Bool]](repeating: [Bool](repeating: false, count: self.tableau.count), count: self.tableau.count)
         for i: Int in 0..<self.tableau.count {  //on veut le nombre de ligne
