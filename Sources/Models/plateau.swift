@@ -79,9 +79,9 @@ struct Plateau : PlateauProtocol {
                             tableau_carte_a_annuler[i][j] = true
                         }
                     }
-                }// complexité : 1+2+4+3+4+3+4 = 3+7+7+4 = 21
-            }// 21sqrt(n)
-        }// 21n + 2
+                }// complexité : 1+2+4+16 = 23
+            }// 23sqrt(n)
+        }// 23n + 2
         for i in 0..<self.tableau.count {
             for j in 0..<self.tableau.count {
                 if tableau_carte_a_annuler[i][j] == false {
@@ -90,7 +90,7 @@ struct Plateau : PlateauProtocol {
             }
         } // 3n 
         return point
-    } // 23n + 2
+    } // 26n + 2
 
 
     mutating func pousse(in carte:CarteProcotol,in ligne:Int,in colonne:Int,in sens:Sens) -> Self {
