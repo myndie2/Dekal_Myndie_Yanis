@@ -37,4 +37,3 @@ plateau.pousse(in: Carte(in: 9), in: 0, in: 0, in: .DROITE)
 
 print(plateau.estPlein())
 print(plateau.affiche())
-
