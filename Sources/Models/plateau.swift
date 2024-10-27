@@ -4,6 +4,7 @@ struct Plateau : PlateauProtocol {
 
     init(in taille: Int) {
         //crée un plateau vide de taille : taille x taille
+        // Pré : taille >= 2
         self.tableau = [[CarteProcotol]](repeating: [CarteProcotol](repeating: Carte(in:1), count: taille), count: taille)
     } 
 
@@ -51,8 +52,37 @@ struct Plateau : PlateauProtocol {
 
     
     func calculPointPlateau() -> Int {
-        return 0 
-    }
+        //calcule le nombre de point du tableau dans l'état actuel
+        // Pré : self.estPlein == true
+        // Res : point : int >= 0
+        var point: Int = 0
+        var tableau_carte_a_annuler = [[Bool]](repeating: [Bool](repeating: false, count: self.tableau.count), count: self.tableau.count)
+        for i: Int in 0..<self.tableau.count {  //on veut le nombre de ligne
+            for j: Int in 0..<self.tableau.count {
+                let valeurCarte: Int = tableau[i][j].numeroCarte  // ! fait l'affectation si jamais c'est pas nul
+                if i>0 && tableau[i-1][j].numeroCarte == valeurCarte {
+                    tableau_carte_a_annuler[i-1][j] = true
+                    tableau_carte_a_annuler[i][j] = true
+                }
+                if i<self.tableau.count - 1 && tableau[i+1][j].numeroCarte == valeurCarte {
+                    tableau_carte_a_annuler[i+1][j] = true
+                    tableau_carte_a_annuler[i][j] = true
+                }
+                if j>0 && tableau[i][j-1].numeroCarte == valeurCarte {
+                    tableau_carte_a_annuler[i][j-1] = true
+                    tableau_carte_a_annuler[i][j] = true
+                }
+                if j<self.tableau.count - 1 && tableau[i][j+1].numeroCarte == valeurCarte {
+                    tableau_carte_a_annuler[i][j+1] = true
+                    tableau_carte_a_annuler[i][j] = true
+                }
+                if tableau_carte_a_annuler[i][j] == false {
+                    point = point + tableau[i][j].numeroCarte
+                }
+            }    
+        } 
+        return point
+    } // c = 17n + 2
 
 
     mutating func pousse(in carte:CarteProcotol,in ligne:Int,in colonne:Int,in sens:Sens) -> Self {
