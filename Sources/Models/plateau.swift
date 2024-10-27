@@ -55,38 +55,34 @@ struct Plateau : PlateauProtocol {
         //calcule le nombre de point du tableau dans l'état actuel
         // Pré : self.estPlein == true
         // Res : score : int >= 0
-        func getVoisin(in i:Int,in j:Int) -> [Int]{
-            //renvoie les valeur des cartes voisines de la case i,j du tableau.
-            // pré : i,j > 0 et < taille tableau
-            // res : [Int] valeur des cartes voisines.
-            var voisin : [Int] = [Int](repeating: 0, count: 8) // on initialise par défaut 8 voisins.
-            var nbrVoisin : Int = 0 //sert d'indice dans la liste de voisin.
-            for k: Int in -1...1 { // indice pour la ligne précedente et suivante.
-                for l : Int  in -1...1{ // indice pour la colonne précédente et suivante.
-                    if i+k>=0 && j+l>=0 && i+k<self.tableau.count && j+l<self.tableau.count && (k != 0 || l != 0) {
-                        // indice dans le tableau et on ne veut pas la case centrale.
-                        voisin[nbrVoisin] = self.tableau[i+k][j+l].numeroCarte
-                        nbrVoisin += 1  // incrémentation du nombre de voisin    
-                    }
+        var point: Int = 0
+        var tableau_carte_a_annuler = [[Bool]](repeating: [Bool](repeating: false, count: self.tableau.count), count: self.tableau.count)
+        for i: Int in 0..<self.tableau.count {  //on veut le nombre de ligne
+            for j: Int in 0..<self.tableau.count {
+                let valeurCarte: Int = tableau[i][j].numeroCarte  // ! fait l'affectation si jamais c'est pas nul
+                if i>0 && tableau[i-1][j].numeroCarte == valeurCarte {
+                    tableau_carte_a_annuler[i-1][j] = true
+                    tableau_carte_a_annuler[i][j] = true
                 }
-            }
-            return voisin
-        }// compléxité = 72 op
-
-        var score: Int = 0
-        for i: Int in 0..<self.tableau.count{
-            for j: Int in 0..<self.tableau.count{
-                var valeur: Int = self.tableau[i][j].numeroCarte
-                var voisin :[Int] = getVoisin(in:i,in:j) // liste des voisin.
-                if !voisin.contains(valeur){ // à changer par une boucle dès que possible.
-                    score += valeur
+                if i<self.tableau.count - 1 && tableau[i+1][j].numeroCarte == valeurCarte {
+                    tableau_carte_a_annuler[i+1][j] = true
+                    tableau_carte_a_annuler[i][j] = true
                 }
-                
-            }
-            
-        }// compléxité = 77n
-        return score
-    }
+                if j>0 && tableau[i][j-1].numeroCarte == valeurCarte {
+                    tableau_carte_a_annuler[i][j-1] = true
+                    tableau_carte_a_annuler[i][j] = true
+                }
+                if j<self.tableau.count - 1 && tableau[i][j+1].numeroCarte == valeurCarte {
+                    tableau_carte_a_annuler[i][j+1] = true
+                    tableau_carte_a_annuler[i][j] = true
+                }
+                if tableau_carte_a_annuler[i][j] == false {
+                    point = point + tableau[i][j].numeroCarte
+                }
+            }    
+        } 
+        return point
+    } // c = 17n + 2
 
 
     mutating func pousse(in carte:CarteProcotol,in ligne:Int,in colonne:Int,in sens:Sens) -> Self {
