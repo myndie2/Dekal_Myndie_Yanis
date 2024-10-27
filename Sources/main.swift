@@ -28,3 +28,13 @@ score = 7+6+2+1 = 16
 */
 
 print(plateau.calculPointPlateau())
+
+print(plateau.estPlein())
+plateau.tableau[0][0].defausse()
+print(plateau.estPlein())
+
+plateau.pousse(in: Carte(in: 9), in: 0, in: 0, in: .DROITE)
+
+print(plateau.estPlein())
+print(plateau.affiche())
+
