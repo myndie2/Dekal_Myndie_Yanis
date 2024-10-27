@@ -1,7 +1,6 @@
 protocol PlateauProtocol{
     // On constitue une matrice de carte
-    // on change swap les cartes entre la défausse et la grille joueur.
-    var tableau : [[CarteProcotol]] {set get}
+    var tableau : [[CarteProcotol?]] {set get}
 
     init(in taille:Int)  //crée un plateau vide de taille : taille x taille
 

@@ -1,10 +1,10 @@
 struct Plateau : PlateauProtocol {
-    var tableau: [[CarteProcotol]]
+    var tableau: [[CarteProcotol?]]
 
 
     init(in taille: Int) {
         //crée un plateau vide de taille : taille x taille
-        self.tableau = [[CarteProcotol]](repeating: [CarteProcotol](repeating: Carte(in:1), count: taille), count: taille)
+        self.tableau = [[CarteProcotol?]](repeating: [CarteProcotol?](repeating: nil, count: taille), count: taille)
     } 
 
 
@@ -17,9 +17,9 @@ struct Plateau : PlateauProtocol {
         while i != self.tableau.count { // si on est encore dans le tableau on continue
             j=0 // on se remet à la première colonne après chaque ligne.
             while j != self.tableau[i].count{ // si on est encore dans le tableau on continue
-                if tableau[i][j].estDefausse {
+                guard let _ = self.tableau[i][j] else { // si une case ne contient pas de carte alors le tableau n'est pas plein
                     return false
-                } // si une case est défaussé alors le tableau n'est pas plein
+                } 
                 j=j+1
             }
             i=i+1
@@ -32,7 +32,7 @@ struct Plateau : PlateauProtocol {
         // Récupère et renvoie la carte à la position ligne colonne dans le tableau.
         // Pré :  0 > ligne/colonne > tableau.count-1
         // Résultat : c : Carte carte à la position ligne colonne dans le tableau du plateau.  
-        let c : CarteProcotol = self.tableau[ligne][colonne] // on verifie que la case n'est pas vide 
+        guard let c : CarteProcotol = self.tableau[ligne][colonne] else{return Carte(in: 1)} // on verifie que la case n'est pas vide 
         return c // 
     }
 
@@ -42,7 +42,7 @@ struct Plateau : PlateauProtocol {
         var string : String = ""
         for i in 0..<self.tableau.count{
             for j in 0..<self.tableau.count{
-                string += String(self.tableau[i][j].affiche())
+                string += String(self.tableau[i][j]!.affiche())
             }
             string += "\n"
         }
@@ -65,40 +65,40 @@ struct Plateau : PlateauProtocol {
             case .HAUT:
                 //on prend la carte du haut si la ligne de la carte
                 guard ligne != 0 else {return self} // on vérifie que la ligne n'est pas la première ligne
-                var temp0 : CarteProcotol = self.tableau[0][colonne]  // en prend la carte du haut
+                var temp0 : CarteProcotol = self.tableau[0][colonne]!  // en prend la carte du haut
                 self.tableau[0][colonne] = carte // on la remplace par la carte en paramètre 
                 for i: Int in 1...ligne{ // de la deuxième case à la ligne en paramètre
-                    let temp1: CarteProcotol = self.tableau[i][colonne] // on stocke la deuxième carte
+                    let temp1: CarteProcotol? = self.tableau[i][colonne]! // on stocke la deuxième carte
                     self.tableau[i][colonne] = temp0 // on la remplace par la précedente
-                    temp0 = temp1 //on stocke la carte
+                    temp0 = temp1! //on stocke la carte
                 }
                 return self
             case .BAS:
                 guard ligne != n-1 else {return self} // on vérifie que la ligne n'est pas la dernière ligne
-                var temp0 : CarteProcotol = self.tableau[n-1][colonne] // on stocke la carte du bas
+                var temp0 : CarteProcotol = self.tableau[n-1][colonne]! // on stocke la carte du bas
                 self.tableau[n-1][colonne] = carte // on la remplace par la carte en paramètre
                 for i:Int in 1...n-1-ligne{ // de la deuxième à la dernière ligne.
-                    let temp1:CarteProcotol = self.tableau[n-1-i][colonne] // on stocke la deuxième carte en partant du bas
+                    let temp1:CarteProcotol? = self.tableau[n-1-i][colonne]! // on stocke la deuxième carte en partant du bas
                     self.tableau[n-1-i][colonne] = temp0 // on la remplace par la carte temp0
-                    temp0 = temp1 // on stocke la carte
+                    temp0 = temp1! // on stocke la carte
                 }
             case .GAUCHE:
                 guard colonne != 0 else {return self} // on vérifie que la colonne n'est pas la première colonne
-                var temp0 : CarteProcotol = self.tableau[ligne][0] // on stocke la carte de gauche
+                var temp0 : CarteProcotol = self.tableau[ligne][0]! // on stocke la carte de gauche
                 self.tableau[ligne][0] = carte // on la remplace par la carte en paramètre
                 for i:Int in 1...colonne{ // de la deuxième colonne à colonne.
-                    let temp1:CarteProcotol = self.tableau[ligne][i] // on stocke la deuxième carte à gauche
+                    let temp1:CarteProcotol? = self.tableau[ligne][i]! // on stocke la deuxième carte à gauche
                     self.tableau[ligne][i] = temp0 // on la remplace par la carte temp0
-                    temp0 = temp1 // on stocke la carte
+                    temp0 = temp1! // on stocke la carte
                 }
             case .DROITE:
                 guard ligne != n-1 else {return self} // on vérifie que la ligne n'est pas la dernière ligne
-                var temp0 : CarteProcotol = self.tableau[ligne][n-1] // on stocke la carte du bas
+                var temp0 : CarteProcotol = self.tableau[ligne][n-1]! // on stocke la carte du bas
                 self.tableau[ligne][n-1] = carte // on la remplace par la carte en paramètre
                 for i:Int in 1...n-1-colonne{ // de la deuxième à la dernière ligne.
-                    let temp1:CarteProcotol = self.tableau[ligne][n-1-i] // on stocke la deuxième carte en partant du bas
+                    let temp1:CarteProcotol? = self.tableau[ligne][n-1-i]! // on stocke la deuxième carte en partant du bas
                     self.tableau[ligne][n-1-i] = temp0 // on la remplace par la carte temp0
-                    temp0 = temp1 // on stocke la carte
+                    temp0 = temp1! // on stocke la carte
                 }
         }
         return self
