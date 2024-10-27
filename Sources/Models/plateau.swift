@@ -71,7 +71,7 @@ struct Plateau : PlateauProtocol {
                 }
             }
             return voisin
-        }
+        }// compléxité = 72 op
 
         var score: Int = 0
         for i: Int in 0..<self.tableau.count{
@@ -84,7 +84,7 @@ struct Plateau : PlateauProtocol {
                 
             }
             
-        }
+        }// compléxité = 77n
         return score
     }
 
