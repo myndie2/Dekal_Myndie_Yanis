@@ -59,38 +59,30 @@ struct Plateau : PlateauProtocol {
         var tableau_carte_a_annuler = [[Bool]](repeating: [Bool](repeating: false, count: self.tableau.count), count: self.tableau.count)
         for i: Int in 0..<self.tableau.count {  //on veut le nombre de ligne
             for j: Int in 0..<self.tableau.count {
-                if estPlein() == true {
-                    let valeurCarte: Int = tableau[i][j].numeroCarte  // ! fait l'affectation si jamais c'est pas nul
-                    if valeurCarte != 0 {
-                        if i>0 && tableau[i-1][j].numeroCarte == valeurCarte {
-                            tableau_carte_a_annuler[i-1][j] = true
-                            tableau_carte_a_annuler[i][j] = true
-                        }
-                        if i<self.tableau.count - 1 && tableau[i+1][j].numeroCarte == valeurCarte {
-                            tableau_carte_a_annuler[i+1][j] = true
-                            tableau_carte_a_annuler[i][j] = true
-                        }
-                        if j>0 && tableau[i][j-1].numeroCarte == valeurCarte {
-                            tableau_carte_a_annuler[i][j-1] = true
-                            tableau_carte_a_annuler[i][j] = true
-                        }
-                        if j<self.tableau.count - 1 && tableau[i][j+1].numeroCarte == valeurCarte {
-                            tableau_carte_a_annuler[i][j+1] = true
-                            tableau_carte_a_annuler[i][j] = true
-                        }
-                    }
-                }// complexité : 1+2+4+16 = 23
-            }// 23sqrt(n)
-        }// 23n + 2
-        for i in 0..<self.tableau.count {
-            for j in 0..<self.tableau.count {
+                let valeurCarte: Int = tableau[i][j].numeroCarte  // ! fait l'affectation si jamais c'est pas nul
+                if i>0 && tableau[i-1][j].numeroCarte == valeurCarte {
+                    tableau_carte_a_annuler[i-1][j] = true
+                    tableau_carte_a_annuler[i][j] = true
+                }
+                if i<self.tableau.count - 1 && tableau[i+1][j].numeroCarte == valeurCarte {
+                    tableau_carte_a_annuler[i+1][j] = true
+                    tableau_carte_a_annuler[i][j] = true
+                }
+                if j>0 && tableau[i][j-1].numeroCarte == valeurCarte {
+                    tableau_carte_a_annuler[i][j-1] = true
+                    tableau_carte_a_annuler[i][j] = true
+                }
+                if j<self.tableau.count - 1 && tableau[i][j+1].numeroCarte == valeurCarte {
+                    tableau_carte_a_annuler[i][j+1] = true
+                    tableau_carte_a_annuler[i][j] = true
+                }
                 if tableau_carte_a_annuler[i][j] == false {
                     point = point + tableau[i][j].numeroCarte
                 }
-            }
-        } // 3n 
+            }    
+        } 
         return point
-    } // 26n + 2
+    } // c = 17n + 2
 
 
     mutating func pousse(in carte:CarteProcotol,in ligne:Int,in colonne:Int,in sens:Sens) -> Self {
