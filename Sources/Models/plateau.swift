@@ -4,6 +4,7 @@ struct Plateau : PlateauProtocol {
 
     init(in taille: Int) {
         //crée un plateau vide de taille : taille x taille
+        // Pré : taille >= 2
         self.tableau = [[CarteProcotol]](repeating: [CarteProcotol](repeating: Carte(in:1), count: taille), count: taille)
     } 
 
@@ -51,7 +52,40 @@ struct Plateau : PlateauProtocol {
 
     
     func calculPointPlateau() -> Int {
-        return 0 
+        //calcule le nombre de point du tableau dans l'état actuel
+        // Pré : self.estPlein == true
+        // Res : score : int >= 0
+        func getVoisin(in i:Int,in j:Int) -> [Int]{
+            //renvoie les valeur des cartes voisines de la case i,j du tableau.
+            // pré : i,j > 0 et < taille tableau
+            // res : [Int] valeur des cartes voisines.
+            var voisin : [Int] = [Int](repeating: 0, count: 8) // on initialise par défaut 8 voisins.
+            var nbrVoisin : Int = 0 //sert d'indice dans la liste de voisin.
+            for k: Int in -1...1 { // indice pour la ligne précedente et suivante.
+                for l : Int  in -1...1{ // indice pour la colonne précédente et suivante.
+                    if i+k>=0 && j+l>=0 && i+k<self.tableau.count && j+l<self.tableau.count && (k != 0 || l != 0) {
+                        // indice dans le tableau et on ne veut pas la case centrale.
+                        voisin[nbrVoisin] = self.tableau[i+k][j+l].numeroCarte
+                        nbrVoisin += 1  // incrémentation du nombre de voisin    
+                    }
+                }
+            }
+            return voisin
+        }
+
+        var score: Int = 0
+        for i: Int in 0..<self.tableau.count{
+            for j: Int in 0..<self.tableau.count{
+                var valeur: Int = self.tableau[i][j].numeroCarte
+                var voisin :[Int] = getVoisin(in:i,in:j) // liste des voisin.
+                if !voisin.contains(valeur){ // à changer par une boucle dès que possible.
+                    score += valeur
+                }
+                
+            }
+            
+        }
+        return score
     }
 
 
