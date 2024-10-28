@@ -13,7 +13,9 @@ protocol JoueurProtocol{
     //pour choisir une carte à défausser
     mutating func defausse(in ligne:Int,in colonne:Int) -> CarteProcotol
 
-    init(in nom : String) // On crée un joueur et on lui associe un nom      Post : Score = 0, Plateau vide
+    init(in nom : String,in typePartie : TypePartie) // On crée un joueur et on lui associe un nom      Post : Score = 0, Plateau vide
+
+    func affiche() -> String
 }
 
 

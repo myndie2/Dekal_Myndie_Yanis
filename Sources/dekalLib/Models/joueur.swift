@@ -9,11 +9,17 @@ struct Joueur: JoueurProtocol {
 
     // Initialisateur
     // On crée un joueur et on lui associe un nom     Post : Score = 0, Plateau vide
-    init(in nom: String) {
+    init(in nom: String,in typePartie:TypePartie) {
         Joueur.NombreJoueurCree += 1 
         self.numeroJoueur = Joueur.NombreJoueurCree
         self.nomJoueur = nom 
-        self.plateauJoueur = Plateau(in:3) 
+        switch typePartie{
+            case .SIMPLIFIEE:
+                self.plateauJoueur = Plateau(in:3) 
+            case .STANDARD,.COMPLETE,.AMELIOREE:
+                self.plateauJoueur = Plateau(in:4)
+        }
+        
     }
 
     // Méthodes
@@ -37,5 +43,15 @@ struct Joueur: JoueurProtocol {
         self.plateauJoueur.tableau[ligne][colonne].defausse()
         return self.plateauJoueur.tableau[ligne][colonne]
     } 
+
+    func affiche() -> String {
+        var str: String
+        str = String(repeating: " ", count: plateauJoueur.affiche().count/(2*plateauJoueur.tableau.count+1) / 2 - self.nomJoueur.count / 2)
+        str += self.nomJoueur
+        str += String(repeating: " ", count: plateauJoueur.affiche().count/(2*plateauJoueur.tableau.count+1) / 2 - self.nomJoueur.count / 2) + "\n"
+        str += self.plateauJoueur.affiche()
+        
+        return str
+    }
 
 }
