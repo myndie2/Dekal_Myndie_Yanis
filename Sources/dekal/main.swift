@@ -3,8 +3,12 @@
 
 @testable import dekalLib
 
-print("Hello, world!")
-
 var p: PlateauProtocol = Plateau(in:4)
+p.pousse(in: Carte(in: 10), in: 3, in: 3, in: .GAUCHE)
 print(p.affiche())
+
+var j = Joueur(in:"Yanis",in: .SIMPLIFIEE)
+var j2:Joueur = Joueur(in: "Myndie", in: .AMELIOREE)
+print(j.affiche())
+print(j2.affiche())
 
