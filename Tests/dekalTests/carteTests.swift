@@ -6,25 +6,31 @@ On vérifie chaque méthode.
 import Testing
 @testable import dekalLib
 
-@Test func testCarte() async throws {
-    var carte1 = Carte(in: 1)
-    var carte2 = Carte(in: 10)
+var carte1 = Carte(in: 1)
+var carte2 = Carte(in: 10)
 
-    precondition(carte1.numeroCarte == 1)
-
+@Test func testCarteComparaison() async throws {
     // Test de comparaisons.
     precondition(carte1.comparerCarte(in: carte2) == .INFERIEUR)
     precondition(carte1.comparerCarte(in: carte1) == .EGAL)
     precondition(carte2.comparerCarte(in: carte1) == .SUPERIEUR)
+}
 
+@Test func testCarteInit() async throws {
     // Test des variables d'initialisation.
+    precondition(carte1.numeroCarte == 1)
     precondition(carte1.estDefausse == false && carte1.estPose == false && carte1.estDefausse == false)
+}
 
+@Test func testCartePose() async throws {
     // Test de pose.
+    
     precondition(carte1.pose(in: Joueur(in: "TEST")).estPose == true)
     precondition(carte1.pose(in: Joueur(in: "TEST")).estRetourne == false)
     precondition(carte1.appartiensA?.nomJoueur == "TEST")
+}
 
+@Test func testCarteDefausse() async throws {
     // Test de défausse.
     carte1.defausse()
     precondition(carte1.estDefausse == true)
