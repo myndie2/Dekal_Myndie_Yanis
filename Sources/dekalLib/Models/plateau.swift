@@ -36,20 +36,58 @@ struct Plateau : PlateauProtocol {
         let c : CarteProcotol = self.tableau[ligne][colonne] // on verifie que la case n'est pas vide 
         return c // 
     }
-
-
+    
     func affiche() -> String {
-        //affiche le tableau avec uniquement les valeur des cartes.
-        var string : String = ""
-        for i in 0..<self.tableau.count{
-            for j in 0..<self.tableau.count{
-                string += String(self.tableau[i][j].affiche())
-            }
-            string += "\n"
-        }
-        return string
-    }
+        let lignes: Int = self.tableau.count
+        let colonnes: Int = self.tableau.first?.count ?? 0
+        
+        var str: String = ""
 
+        guard lignes > 0 && colonnes > 0 else {
+            print("Grille vide.")
+            return ""
+        }
+        
+        // Calculer la largeur maximale pour chaque colonne en tenant compte de toutes les lignes
+        var largeursColonnes: [Int] = [Int](repeating: 0, count: colonnes)
+        
+        for ligne: [CarteProcotol] in self.tableau {
+            for (index,carte) in ligne.enumerated() {
+                let largeurCarte = carte.affiche().count
+                largeursColonnes[index] = max(largeursColonnes[index], largeurCarte)
+            }
+        }
+
+        //print(largeursColonnes)
+        
+        // Fonction pour formater une ligne de tableau en fonction de la largeur de chaque colonne
+        func ligneDetableau(_ tableau: [CarteProcotol]) -> String {
+            return tableau.enumerated().map { (index, carte) in
+                let contenuCarte = carte.affiche()
+                let padding = largeursColonnes[index] - contenuCarte.count
+                return "│" + contenuCarte + String(repeating: " ", count: padding)
+            }.joined() + "│"
+        }
+        
+        // Bordure supérieure
+        let bordureHaut = "╭" + largeursColonnes.map { String(repeating: "─", count: $0) }.joined(separator: "┬") + "╮"
+        str += bordureHaut + "\n"
+        
+        for (i, ligne) in tableau.enumerated() {
+            // Afficher la ligne de tableau
+            str+=ligneDetableau(ligne) + "\n"
+            
+            // Bordures de séparation entre les lignes
+            if i < lignes - 1 {
+                let bordureMilieu = "├" + largeursColonnes.map { String(repeating: "─", count: $0) }.joined(separator: "┼") + "┤"
+                str+=bordureMilieu + "\n"
+            }
+        }
+        
+        // Bordure inférieure
+        let bordureBas = "╰" + largeursColonnes.map { String(repeating: "─", count: $0) }.joined(separator: "┴") + "╯"
+        return str + bordureBas 
+    }
     
     func calculPointPlateau() -> Int {
         //calcule le nombre de point du tableau dans l'état actuel
@@ -86,7 +124,7 @@ struct Plateau : PlateauProtocol {
 
 
     mutating func pousse(in carte:CarteProcotol,in ligne:Int,in colonne:Int,in sens:Sens) -> Self {
-        // la carte est celle qui vient de la défausse. ligne et colonne sont la position du trou ou sont poussées les cartes. 
+        // la carte est celle qui vient de la défausse. ligne et colonne sont la position du trou ou sont poussées les tableau. 
         // Préconditons : 0 < ligne,colonne < tableau.count,  sens : Sens
         // Post : tableau modifié -> carte décalé dans sens
         let n:Int  = self.tableau.count // taille du tableau
