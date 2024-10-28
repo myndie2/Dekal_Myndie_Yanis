@@ -34,7 +34,7 @@ struct Carte: CarteProcotol{
 
     // Fonction pour afficher la carte
     func affiche() -> String {
-        return "[\(numeroCarte)]"
+        return " \(numeroCarte) "
     }    
 
     // Fonction pour comparer deux cartes
