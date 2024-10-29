@@ -23,4 +23,15 @@ var J1:JoueurProtocol = Joueur(in:"ok", in: .SIMPLIFIEE)
     precondition(carte.estDefausse == true)
 }
 
-
+// Test de la fonction choisit 
+@Test func testJoueurchoisit() async throws {
+    var defausse: [CarteProcotol?] = [Carte(in: 1), Carte(in: 2), nil] // Initialisation d'une défausse avec deux cartes
+    
+    // Test : Choisir une carte de la défausse (index = 0)
+    if let carteChoisie: any CarteProcotol = J1.choisit(in: 0, def: &defausse) {
+        precondition(carteChoisie.numeroCarte == 1)
+        precondition(defausse[0] == nil)
+    } else {
+        print("Erreur : Aucune carte n'a été choisie")
+    }
+}
