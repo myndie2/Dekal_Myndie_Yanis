@@ -6,13 +6,18 @@ import PackageDescription
 let package = Package(
     name: "dekal",
     products: [
-        .executable(name: "dekalLib", targets: ["dekalLib"])
+        .library(name: "dekalLib", targets: ["dekalLib"]),
+        .executable(name: "dekal", targets: ["dekal"])
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
+        .target(name: "dekalLib"),
         .executableTarget(
-            name: "dekalLib"
+            name: "dekal",
+            dependencies: [
+                "dekalLib"
+            ]
         ),
         .testTarget(
             name: "dekalTests",
