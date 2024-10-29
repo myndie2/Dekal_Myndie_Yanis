@@ -36,6 +36,7 @@ var J1:JoueurProtocol = Joueur(in:"ok", in: .SIMPLIFIEE)
     }
 }
 
+// Test de init
 @Test func testJoueurInit() async throws {
     // Initialisation d'un joueur en mode SIMPLIFIEE
     let joueur : Joueur = Joueur(in: "Bob", in: .SIMPLIFIEE)
@@ -45,4 +46,23 @@ var J1:JoueurProtocol = Joueur(in:"ok", in: .SIMPLIFIEE)
     precondition(joueur.numeroJoueur == 1)
     precondition(joueur.scoreJoueur == 0)
     precondition(joueur.plateauJoueur.tableau.count == 3)
+}
+
+// Test de la fonction affiche
+@Test func testJoueurAffiche() async throws {
+    // Création d'un plateau avec une taille et des cartes fictives
+    p.tableau[0][0] = Carte(in: 1)
+    p.tableau[0][1] = Carte(in: 2)
+    p.tableau[0][2] = Carte(in: 3)
+    p.tableau[0][3] = Carte(in: 4)
+    
+    // Initialisation d'un joueur et association du plateau 
+    var joueur : Joueur = Joueur(in: "Sophie", in: .SIMPLIFIEE)
+    joueur.plateauJoueur = p
+    
+    // Appel de la fonction `affiche` pour vérifier l'affichage
+    let affichage: String = joueur.affiche()
+    
+    // Vérifications
+    precondition(affichage.contains("Sophie"))
 }
