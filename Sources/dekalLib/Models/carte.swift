@@ -34,7 +34,12 @@ struct Carte: CarteProcotol{
 
     // Fonction pour afficher la carte
     func affiche() -> String {
-        return " \(numeroCarte) "
+        if self.estRetourne {
+            return " \(numeroCarte) "
+        }else{
+            return " X "
+        }
+        
     }    
 
     // Fonction pour comparer deux cartes
