@@ -35,3 +35,14 @@ var J1:JoueurProtocol = Joueur(in:"ok", in: .SIMPLIFIEE)
         print("Erreur : Aucune carte n'a été choisie")
     }
 }
+
+@Test func testJoueurInit() async throws {
+    // Initialisation d'un joueur en mode SIMPLIFIEE
+    let joueur : Joueur = Joueur(in: "Bob", in: .SIMPLIFIEE)
+    
+    // Vérifications pour le joueur 
+    precondition(joueur.nomJoueur == "Bob")
+    precondition(joueur.numeroJoueur == 1)
+    precondition(joueur.scoreJoueur == 0)
+    precondition(joueur.plateauJoueur.tableau.count == 3)
+}
