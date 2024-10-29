@@ -37,3 +37,7 @@ var carte2 = Carte(in: 10)
     precondition(carte1.estRetourne == true)
 }
 
+@Test func testCarteAffiche() async throws {
+    precondition(carte1.affiche() == " 1 ")
+}
+
