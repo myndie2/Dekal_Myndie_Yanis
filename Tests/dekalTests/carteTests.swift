@@ -25,8 +25,8 @@ var carte2 = Carte(in: 10)
 @Test func testCartePose() async throws {
     // Test de pose.
     
-    precondition(carte1.pose(in: Joueur(in: "TEST")).estPose == true)
-    precondition(carte1.pose(in: Joueur(in: "TEST")).estRetourne == false)
+    precondition(carte1.pose(in: Joueur(in: "TEST", in: .SIMPLIFIEE)).estPose == true)
+    precondition(carte1.pose(in: Joueur(in: "TEST", in: .SIMPLIFIEE)).estRetourne == false)
     precondition(carte1.appartiensA?.nomJoueur == "TEST")
 }
 
