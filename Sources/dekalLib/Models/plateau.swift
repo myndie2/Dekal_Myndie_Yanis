@@ -36,6 +36,12 @@ struct Plateau : PlateauProtocol {
         let c : CarteProcotol = self.tableau[ligne][colonne] // on verifie que la case n'est pas vide 
         return c // 
     }
+
+    mutating func defausseCarte(ligne:Int,colonne:Int){
+        //// Récupère et renvoie la carte à la position ligne colonne dans le tableau.
+        //Permet de modifier la carte.
+        self.tableau[ligne][colonne].defausse() 
+    }
     
     func affiche() -> String {
         let lignes: Int = self.tableau.count

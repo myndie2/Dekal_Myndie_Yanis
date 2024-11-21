@@ -7,7 +7,9 @@ protocol PlateauProtocol{
 
     //On récupère une carte dans la matrice en fonction de sa ligne et de sa colonne    
     //Pre :  0 < Int < self.tableau.count 
-    func getCarte(ligne:Int,colonne:Int) -> CarteProcotol  
+    func getCarte(ligne:Int,colonne:Int) -> CarteProcotol 
+
+    mutating func defausseCarte(ligne:Int,colonne:Int)  // defauuse la carte à la ligne ligne et la colonne colonne
     
     func estPlein()->Bool  //Parcours le tableau est vérifie qu'aucune des cases c'est "vide"
     func calculPointPlateau()-> Int   // revoie le nombre de point qu’un plateau contient.

@@ -14,12 +14,15 @@ struct Carte: CarteProcotol{
         self.numeroCarte = Numero_carte
     }
 
-    // Fonction pour poser la carte
-    // on associe le joueur à la carte ou elle est posée Une carte dans la défausse n’est pas considérée comme posée.
+    
     mutating func pose(in joueur: JoueurProtocol?) -> Self {
+        // Fonction pour poser la carte
+        // on associe le joueur à la carte ou elle est posée Une carte dans la défausse est considérée comme posée.
         self.appartiensA = joueur
+        if self.estPose { // si la carte est déjà posé on ne l'ajoute pas aux cartes posées.
+             Paquet.cartesPosees += 1
+        }
         self.estPose = true
-        Paquet.cartesPosees += 1
         return self
     }
 
@@ -36,6 +39,8 @@ struct Carte: CarteProcotol{
     func affiche() -> String {
         if self.estRetourne {
             return " \(numeroCarte) "
+        }else if self.estDefausse{
+            return "   "
         }else{
             return " X "
         }
