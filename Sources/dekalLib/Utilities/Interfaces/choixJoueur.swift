@@ -1,4 +1,4 @@
-func choixNomJoueur() -> Joueur {
+public func choixNomJoueur() -> Joueur {
     //Demande le nom du joueur et crée un joueur.
     //résultat : nouveau Joueur
     print("choississez un nom.")
@@ -11,38 +11,65 @@ func choixNomJoueur() -> Joueur {
     return Joueur(in: choixNom!,in: Partie.typePartie) // retourne le joueur crée avec ce nom.
 }
 
-func choixCarteJoueur(joueur : inout JoueurProtocol) -> (Int,Int) {
-    // le choix de la carte du joueur dans son plateau
-    var x : Int = Int(readLine()!)!
-    var y : Int = Int(readLine()!)!
+public func choixCarteJoueur(joueur: inout Joueur) -> (Int, Int) {
+    // Le joueur choisit une carte dans son plateau
+    // revoie un tuple de la position choisie
+    var x: Int? = nil
+    var y: Int? = nil
+    let n = joueur.plateauJoueur.tableau.count // Taille du plateau du joueur
 
-    let n = joueur.plateauJoueur.tableau.count // taille plateau joueur
-
-    while ( x >= n || x < 0) || ( y >= n || y < 0 ) || joueur.plateauJoueur.getCarte(ligne: x, colonne: y).estRetourne{
-        print("En dehors de la grille ou carte déjà retourné.")
-        x = Int(readLine()!)!
-        y = Int(readLine()!)!
-    }// (x >= 0 && x < n) && ( y >= 0 && y < n) && !carte.retournée
-    joueur.plateauJoueur.defausseCarte(ligne: x, colonne: y)
-    return (x,y)
+    while true {
+        print("Entrez la ligne de la carte :")
+        if let inputX = readLine(), let valeurX = Int(inputX), valeurX >= 0, valeurX < n {
+            x = valeurX
+        } else {
+            print("Entrée invalide. Veuillez entrer un nombre entier valide pour la ligne.")
+            continue
+        }
+        print("Entrez la colonne de la carte :")
+        if let inputY = readLine(), let valeurY = Int(inputY), valeurY >= 0, valeurY < n {
+            y = valeurY
+        } else {
+            print("Entrée invalide. Veuillez entrer un nombre entier valide pour la colonne.")
+            continue
+        }
+        if let x = x, let y = y, !joueur.plateauJoueur.getCarte(ligne: x, colonne: y).estRetourne {
+            break
+        } else {
+            print("En dehors de la grille ou carte déjà retournée. Essayez encore.")
+        }
+    }
+    joueur.plateauJoueur.defausseCarte(ligne: x!, colonne: y!)
+    return (x!, y!)
 }
 
-func choixDefausseJoueur(_ defausse:inout [CarteProcotol?],_ joueur:inout JoueurProtocol) -> CarteProcotol{
-    var x : Int = Int(readLine()!)!
-    var r : CarteProcotol? = nil
-    while (x < defausse.count || x >= 0) ||  r == nil {  
-        if let s = defausse[x] { 
-            r = s
+
+public func choixDefausseJoueur(_ defausse: inout [Carte?], _ joueur: inout Joueur) -> Carte {
+    // Le joueur choisit une carte dans la défausse qui est renvoyée.
+    var r: Carte? = nil
+    var x: Int? = nil
+    
+    while r == nil {
+        print("Entrez l'index de la carte que vous souhaitez choisir :")
+        if let input = readLine(), let index = Int(input), index >= 0, index < defausse.count {
+            if let carte = defausse[index] {
+                r = carte
+                defausse[index] = nil
+            } else {
+                print("Aucune carte à cet index. Essayez encore.")
+            }
+        } else {
+            print("Entrée invalide. Veuillez entrer un index valide.")
         }
-        x = Int(readLine()!)!
-        
-    }// r != nil 
+    }
+    
     r!.pose(in: joueur)
-    defausse[x] = nil
     return r!
 }
 
-func choixSensJoueur() -> Sens{
+public func choixSensJoueur(_ joueur:Joueur) -> Sens{
+    //permet au joueur de choisir dans quel sens il va pousser sa carte 
+    //la position du choix du joueur détermine si le coup est possible.
     var x:String = readLine()!
     var r : Sens? = nil
     while r == nil{
@@ -61,8 +88,4 @@ func choixSensJoueur() -> Sens{
         
     }
     return r!
-}
-
-func choixTypePartie(){
-
 }
