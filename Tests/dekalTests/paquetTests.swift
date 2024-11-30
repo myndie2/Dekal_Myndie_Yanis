@@ -6,8 +6,8 @@ On vérifie chaque méthode.
 import Testing
 @testable import dekalLib
 
-var p3: PaquetProtocol = Paquet(in: .SIMPLIFIEE) 
-var joueur: [JoueurProtocol] = [JoueurProtocol](repeating: Joueur(in: "Test", in: .SIMPLIFIEE), count: 2)
+var p3: Paquet = Paquet(in: .SIMPLIFIEE) 
+var joueur: [Joueur] = [Joueur](repeating: Joueur(in: "Test", in: .SIMPLIFIEE), count: 2)
 
 // Test de la fonction affiche
 @Test func testPaquetAffiche() async throws {
