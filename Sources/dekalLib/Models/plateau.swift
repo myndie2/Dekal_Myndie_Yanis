@@ -1,15 +1,15 @@
-struct Plateau : PlateauProtocol {
-    var tableau: [[CarteProcotol]]
+public struct Plateau : PlateauProtocol {
+    var tableau: [[Carte]]
 
 
-    init(in taille: Int) {
+    public init(in taille: Int) {
         //crée un plateau vide de taille : taille x taille
         // Pré : taille >= 2
-        self.tableau = [[CarteProcotol]](repeating: [CarteProcotol](repeating: Carte(in:1), count: taille), count: taille)
+        self.tableau = [[Carte]](repeating: [Carte](repeating: Carte(in:1), count: taille), count: taille)
     } 
 
 
-    func estPlein() -> Bool {
+    public func estPlein() -> Bool {
         //Parcours le tableau est vérifie qu'aucune des cases c'est "vide"
 
         var i : Int = 0 //index pour parcourir les lignes
@@ -29,21 +29,21 @@ struct Plateau : PlateauProtocol {
     }
 
 
-    func getCarte(ligne: Int, colonne: Int) -> CarteProcotol  {
+    public func getCarte(ligne: Int, colonne: Int) -> Carte  {
         // Récupère et renvoie la carte à la position ligne colonne dans le tableau.
         // Pré :  0 > ligne/colonne > tableau.count-1
         // Résultat : c : Carte carte à la position ligne colonne dans le tableau du plateau.  
-        let c : CarteProcotol = self.tableau[ligne][colonne] // on verifie que la case n'est pas vide 
+        let c : Carte = self.tableau[ligne][colonne] // on verifie que la case n'est pas vide 
         return c // 
     }
 
-    mutating func defausseCarte(ligne:Int,colonne:Int){
+    public mutating func defausseCarte(ligne:Int,colonne:Int){
         //// Récupère et renvoie la carte à la position ligne colonne dans le tableau.
         //Permet de modifier la carte.
         self.tableau[ligne][colonne].defausse() 
     }
     
-    func affiche() -> String {
+    public func affiche() -> String {
         let lignes: Int = self.tableau.count
         let colonnes: Int = self.tableau.first?.count ?? 0
         
@@ -57,7 +57,7 @@ struct Plateau : PlateauProtocol {
         // Calculer la largeur maximale pour chaque colonne en tenant compte de toutes les lignes
         var largeursColonnes: [Int] = [Int](repeating: 0, count: colonnes)
         
-        for ligne: [CarteProcotol] in self.tableau {
+        for ligne: [Carte] in self.tableau {
             for (index,carte) in ligne.enumerated() {
                 let largeurCarte = carte.affiche().count
                 largeursColonnes[index] = max(largeursColonnes[index], largeurCarte)
@@ -67,7 +67,7 @@ struct Plateau : PlateauProtocol {
         //print(largeursColonnes)
         
         // Fonction pour formater une ligne de tableau en fonction de la largeur de chaque colonne
-        func ligneDetableau(_ tableau: [CarteProcotol]) -> String {
+        func ligneDetableau(_ tableau: [Carte]) -> String {
             return tableau.enumerated().map { (index, carte) in
                 let contenuCarte = carte.affiche()
                 let padding = largeursColonnes[index] - contenuCarte.count
@@ -95,7 +95,7 @@ struct Plateau : PlateauProtocol {
         return str + bordureBas 
     }
     
-    func calculPointPlateau() -> Int {
+    public func calculPointPlateau() -> Int {
         //calcule le nombre de point du tableau dans l'état actuel
         // Pré : self.estPlein == true
         // Res : point : int >= 0
@@ -129,7 +129,7 @@ struct Plateau : PlateauProtocol {
     } // c = 17n + 2
 
 
-    mutating func pousse(in carte:CarteProcotol,in ligne:Int,in colonne:Int,in sens:Sens) -> Self {
+    public mutating func pousse(in carte:Carte,in ligne:Int,in colonne:Int,in sens:Sens) -> Self {
         // la carte est celle qui vient de la défausse. ligne et colonne sont la position du trou ou sont poussées les tableau. 
         // Préconditons : 0 < ligne,colonne < tableau.count,  sens : Sens
         // Post : tableau modifié -> carte décalé dans sens
@@ -139,38 +139,38 @@ struct Plateau : PlateauProtocol {
             case .HAUT:
                 //on prend la carte du haut si la ligne de la carte
                 guard ligne != 0 else {return self} // on vérifie que la ligne n'est pas la première ligne
-                var temp0 : CarteProcotol = self.tableau[0][colonne]  // en prend la carte du haut
+                var temp0 : Carte = self.tableau[0][colonne]  // en prend la carte du haut
                 self.tableau[0][colonne] = carte // on la remplace par la carte en paramètre 
                 for i: Int in 1...ligne{ // de la deuxième case à la ligne en paramètre
-                    let temp1: CarteProcotol = self.tableau[i][colonne] // on stocke la deuxième carte
+                    let temp1: Carte = self.tableau[i][colonne] // on stocke la deuxième carte
                     self.tableau[i][colonne] = temp0 // on la remplace par la précedente
                     temp0 = temp1 //on stocke la carte
                 }
                 return self
             case .BAS:
                 guard ligne != n-1 else {return self} // on vérifie que la ligne n'est pas la dernière ligne
-                var temp0 : CarteProcotol = self.tableau[n-1][colonne] // on stocke la carte du bas
+                var temp0 : Carte = self.tableau[n-1][colonne] // on stocke la carte du bas
                 self.tableau[n-1][colonne] = carte // on la remplace par la carte en paramètre
                 for i:Int in 1...n-1-ligne{ // de la deuxième à la dernière ligne.
-                    let temp1:CarteProcotol = self.tableau[n-1-i][colonne] // on stocke la deuxième carte en partant du bas
+                    let temp1:Carte = self.tableau[n-1-i][colonne] // on stocke la deuxième carte en partant du bas
                     self.tableau[n-1-i][colonne] = temp0 // on la remplace par la carte temp0
                     temp0 = temp1 // on stocke la carte
                 }
             case .GAUCHE:
                 guard colonne != 0 else {return self} // on vérifie que la colonne n'est pas la première colonne
-                var temp0 : CarteProcotol = self.tableau[ligne][0] // on stocke la carte de gauche
+                var temp0 : Carte = self.tableau[ligne][0] // on stocke la carte de gauche
                 self.tableau[ligne][0] = carte // on la remplace par la carte en paramètre
                 for i:Int in 1...colonne{ // de la deuxième colonne à colonne.
-                    let temp1:CarteProcotol = self.tableau[ligne][i] // on stocke la deuxième carte à gauche
+                    let temp1:Carte = self.tableau[ligne][i] // on stocke la deuxième carte à gauche
                     self.tableau[ligne][i] = temp0 // on la remplace par la carte temp0
                     temp0 = temp1 // on stocke la carte
                 }
             case .DROITE:
                 guard ligne != n-1 else {return self} // on vérifie que la ligne n'est pas la dernière ligne
-                var temp0 : CarteProcotol = self.tableau[ligne][n-1] // on stocke la carte du bas
+                var temp0 : Carte = self.tableau[ligne][n-1] // on stocke la carte du bas
                 self.tableau[ligne][n-1] = carte // on la remplace par la carte en paramètre
                 for i:Int in 1...n-1-colonne{ // de la deuxième à la dernière ligne.
-                    let temp1:CarteProcotol = self.tableau[ligne][n-1-i] // on stocke la deuxième carte en partant du bas
+                    let temp1:Carte = self.tableau[ligne][n-1-i] // on stocke la deuxième carte en partant du bas
                     self.tableau[ligne][n-1-i] = temp0 // on la remplace par la carte temp0
                     temp0 = temp1 // on stocke la carte
                 }
