@@ -1,9 +1,9 @@
 # **Projet Piscine IG3 : Jeu Dekal** 
 
-### **Introduction**
+## **Introduction**
 Ce projet vise à développer une version numérique du jeu de société **Dekal**, en langage Swift, dans le cadre de la formation IG3 à Polytech Montpellier. Ce README fournit un guide pour comprendre les règles du jeu, suivre le développement, et exécuter le programme.
 
-### **Règles du jeu**
+## **Règles du jeu**
 Consultez les règles officielles:  
 [Règles du jeu en ligne](https://www.gigamic.com/index.php?controller=attachment&id_attachment=500)
 
@@ -31,7 +31,7 @@ Consultez les règles officielles:
    - Chaque joueur additionne les valeurs des cartes restantes dans sa grille.  
    - **Le joueur avec le score le plus bas gagne.**
 
-### **Déroulement du jeu** 
+## **Déroulement du jeu** 
 Lancez le programme. 
 
 Suivez les instructions affichées à l’écran pour : 
@@ -40,7 +40,7 @@ Suivez les instructions affichées à l’écran pour :
 
 Le programme calcule automatiquement les scores à la fin de la partie et affiche le vainqueur.
 
-### **Étapes de développement**
+## **Étapes de développement**
 Le projet est réalisé en plusieurs versions progressives pour intégrer les différentes fonctionnalités.
 
 #### **1. Première étape : version simplifiée**
@@ -67,15 +67,15 @@ Le projet est réalisé en plusieurs versions progressives pour intégrer les di
   - 6 pour 2 joueurs.
 
 
-### **Architecture du code**
+## **Architecture du code**
 Pour une documentation technique complète, consultez:
-[Spécifications fonctionnelles](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/wikis/D%C3%A9roulement-du-projet)
+[Spécifications fonctionnelles](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/wikis/Sp%C3%A9cification-fonctionnelle)
 
 #### **Organisation des fichiers :**
 
-### **Organisation du projet**
-Pour suivre la progression, reportez-vous à :   [Déroulement du projet](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/wikis/Sp%C3%A9cification-fonctionnelle)
+## **Organisation du projet**
+Pour suivre la progression, reportez-vous à :   [Déroulement du projet](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/wikis/D%C3%A9roulement-du-projet)
 
-### **Auteurs**
+## **Auteurs**
 * NIAUSSAT Yanis
 * FERRANDEZ Myndie
