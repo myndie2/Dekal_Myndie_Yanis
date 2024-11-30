@@ -1,4 +1,4 @@
-enum TypePartie {
+public enum TypePartie {
     case SIMPLIFIEE
     case STANDARD
     case COMPLETE
