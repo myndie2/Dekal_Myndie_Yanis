@@ -1,15 +1,14 @@
 // The Swift Programming Language
 // https://docs.swift.org/swift-book
 
-@testable import dekalLib
-
+import dekalLib
 
 var j = Joueur(in:"Yanis",in: .SIMPLIFIEE)
 var j2:Joueur = Joueur(in: "Myndie", in: .SIMPLIFIEE)
 
-var joueurs: [JoueurProtocol] = [j,j2]
+var joueurs: [Joueur] = [j,j2]
 
-var defausse = [CarteProcotol?](repeating: nil, count: 2)
+var defausse: [Carte?] = [Carte?](repeating: nil, count: 2)
 var tour: Int = 1
 var ordre: Int = 0
 
@@ -21,15 +20,23 @@ paquet.melange()
 print(paquet.affiche())
 paquet.distribue(joueur: &joueurs)
 
+//print(afficherGrillesCoteACote([j,j,j,j]))
+
 while tour <= 9 {
+    print(affichePartie(joueurs, defausse))
+    print("\u{001b}[1;30m")// fond blanc text noir 
     //print("\u{001B}[2J") // nettoie le terminal
+
     for k: Int in 0..<joueurs.count{ // choix des cartes
         
         var jk = joueurs[k]
         print("Tour de \(jk.nomJoueur)")
+            //couleur
+         print("\u{001b}[1;31m")//rouge gras
 
-        afficherGrillesCoteACote(joueurs)
+        print(affichePartie(joueurs, defausse))
         //print(jk.affiche())
+        print("\u{001b}[0;30m") //reset couleur
         print("\(jk.nomJoueur), Choisissez votre carte, Tour \(tour)/9")
 
         jk.choixJoueur = choixCarteJoueur(joueur: &jk)
@@ -41,21 +48,16 @@ while tour <= 9 {
 
         joueurs[k] = jk
         
-        afficherGrillesCoteACote(joueurs)
+        print(affichePartie(joueurs, defausse))
     }
 
     for k: Int in 0..<joueurs.count{ // choix des cartes dans la défausse puis chaque joueur pousse
         var jk = joueurs[k]
+        
         print("\(jk.nomJoueur), Choisissez une carte dans la défausse.")
+        print(afficheDefausse(defausse))
+        var choix: Carte = choixDefausseJoueur(&defausse,&jk)
 
-        for i in defausse{
-            if let j:CarteProcotol = i {
-                print(j.affiche())
-            }
-        }
-
-        print("Choisissez une carte dans la défausse.")
-        var choix: CarteProcotol = choixDefausseJoueur(&defausse,&jk)
         print("choisissez le sens dans lequel vous voulez pousser la carte.")
         var sens: Sens = choixSensJoueur()
 
