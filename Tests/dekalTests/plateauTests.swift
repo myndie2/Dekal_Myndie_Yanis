@@ -2,7 +2,7 @@ import Testing
 @testable import dekalLib
 
 @Test func testPlateau() async throws{
-    var plateau : PlateauProtocol = Plateau(in:4)
+    var plateau : Plateau = Plateau(in:4)
 
     print(plateau.affiche())
     print(plateau.estPlein())
