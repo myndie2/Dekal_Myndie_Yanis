@@ -3,8 +3,8 @@
 
 import dekalLib
 
-var j = Joueur(in:"Yanis",in: .SIMPLIFIEE)
-var j2:Joueur = Joueur(in: "Myndie", in: .SIMPLIFIEE)
+var j:Joueur = choixNomJoueur(.SIMPLIFIEE)
+var j2:Joueur = choixNomJoueur(.SIMPLIFIEE)
 
 var joueurs: [Joueur] = [j,j2]
 
@@ -24,19 +24,19 @@ paquet.distribue(joueur: &joueurs)
 
 while tour <= 9 {
     print(affichePartie(joueurs, defausse))
-    print("\u{001b}[1;30m")// fond blanc text noir 
-    //print("\u{001B}[2J") // nettoie le terminal
+    print("\u{001b}[1;0m")// fond blanc text noir 
+    print("\u{001B}[2J") // nettoie le terminal
 
     for k: Int in 0..<joueurs.count{ // choix des cartes
         
         var jk = joueurs[k]
         print("Tour de \(jk.nomJoueur)")
             //couleur
-         print("\u{001b}[1;31m")//rouge gras
+        print("\u{001b}[1;31m")//rouge gras
 
         print(affichePartie(joueurs, defausse))
         //print(jk.affiche())
-        print("\u{001b}[0;30m") //reset couleur
+        print("\u{001b}[0;0m") //reset couleur
         print("\(jk.nomJoueur), Choisissez votre carte, Tour \(tour)/9")
 
         jk.choixJoueur = choixCarteJoueur(joueur: &jk)
@@ -59,7 +59,7 @@ while tour <= 9 {
         var choix: Carte = choixDefausseJoueur(&defausse,&jk)
 
         print("choisissez le sens dans lequel vous voulez pousser la carte.")
-        var sens: Sens = choixSensJoueur()
+        var sens: Sens = choixSensJoueur(jk)
 
         print(sens)
         jk.plateauJoueur = jk.plateauJoueur.pousse(in: choix, in: jk.choixJoueur.0, in: jk.choixJoueur.1, in: sens)
@@ -71,4 +71,11 @@ while tour <= 9 {
 }
 
 //calcul des points 
+print(afficherGrillesCoteACote(joueurs))
+var point : [Int] = [Int](repeating: 0, count: 2)
+for i in 0..<joueurs.count{
+    point[i]=joueurs[i].plateauJoueur.calculPointPlateau()
+    print("\(joueurs[i].nomJoueur) : \(point[i])")
+}
+
 
