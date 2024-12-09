@@ -1,4 +1,4 @@
-func choixTypePartie()-> TypePartie {
+public func choixTypePartie()-> TypePartie {
     //Demande quel type de partie va être joué.
     //Redemande en cas de non conformité de la réponse.
     //résultat type : TypePartie 
@@ -17,7 +17,7 @@ func choixTypePartie()-> TypePartie {
     }
 }
 
-func choixNombreJoueur(in typePartie : TypePartie) -> Int {
+public func choixNombreJoueur(in typePartie : TypePartie) -> Int {
     //Demande le nombre de joueurs
     //Redemande en cas de mauvais type
     //Post :  nombreDeJoueur Entier
