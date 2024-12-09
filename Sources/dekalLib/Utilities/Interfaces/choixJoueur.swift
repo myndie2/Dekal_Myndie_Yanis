@@ -113,6 +113,13 @@ func choixSensPossible(_ joueur:Joueur) -> [Sens]{
             return [.HAUT,.GAUCHE,.DROITE]
         }
     }else{
-        return [.HAUT,.BAS,.GAUCHE,.DROITE]
+        if choix.1 == 0 {
+            return [.HAUT,.BAS,.DROITE]
+        }else if choix.1 == n {
+            return [.HAUT,.BAS,.GAUCHE]
+        }else{
+            return [.HAUT,.BAS,.GAUCHE,.DROITE]
+        }
+        
     }
 }
