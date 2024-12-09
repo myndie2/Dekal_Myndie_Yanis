@@ -1,4 +1,4 @@
-public func choixNomJoueur() -> Joueur {
+public func choixNomJoueur(_ typePartie: TypePartie) -> Joueur {
     //Demande le nom du joueur et crée un joueur.
     //résultat : nouveau Joueur
     print("choississez un nom.")
@@ -8,7 +8,7 @@ public func choixNomJoueur() -> Joueur {
         print("veillez à rentrer un nom")
         choixNom = readLine()
     }// arret :  choixNom != ""
-    return Joueur(in: choixNom!,in: Partie.typePartie) // retourne le joueur crée avec ce nom.
+    return Joueur(in: choixNom!,in: typePartie) // retourne le joueur crée avec ce nom.
 }
 
 public func choixCarteJoueur(joueur: inout Joueur) -> (Int, Int) {
