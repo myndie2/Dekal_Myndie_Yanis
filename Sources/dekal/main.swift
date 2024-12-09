@@ -3,25 +3,27 @@
 
 import dekalLib
 
-var j:Joueur = choixNomJoueur(.SIMPLIFIEE)
-var j2:Joueur = choixNomJoueur(.SIMPLIFIEE)
+let TYPEPARTIE = choixTypePartie()
+
+var j:Joueur = choixNomJoueur(TYPEPARTIE)
+var j2:Joueur = choixNomJoueur(TYPEPARTIE)
 
 var joueurs: [Joueur] = [j,j2]
 
 var defausse: [Carte?] = [Carte?](repeating: nil, count: 2)
 var tour: Int = 1
-var ordre: Int = 0
 
 // ditribution des cartes à chaque joueur
 
 // création du paquet de la partie.
-var paquet: Paquet = Paquet(in: .SIMPLIFIEE)
+var paquet: Paquet = Paquet(in: TYPEPARTIE)
 paquet.melange()
 print(paquet.affiche())
 paquet.distribue(joueur: &joueurs)
 
 //print(afficherGrillesCoteACote([j,j,j,j]))
 
+//partie
 while tour <= 9 {
     print(affichePartie(joueurs, defausse))
     print("\u{001b}[1;0m")// fond blanc text noir 
