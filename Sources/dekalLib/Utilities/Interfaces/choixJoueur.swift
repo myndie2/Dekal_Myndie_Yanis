@@ -70,10 +70,13 @@ public func choixDefausseJoueur(_ defausse: inout [Carte?], _ joueur: inout Joue
 public func choixSensJoueur(_ joueur:Joueur) -> Sens{
     //permet au joueur de choisir dans quel sens il va pousser sa carte 
     //la position du choix du joueur détermine si le coup est possible.
-    var x:String = readLine()!
+    var x:String = ""
     var r : Sens? = nil
+    let csp = choixSensPossible(joueur)
+    print("les choix possible sont :")
+    print(csp)
     while r == nil{
-        if x == "haut" || x == "h"{
+        if x == "haut" || x == "h" {
             r = .HAUT
         }else if x == "bas" || x == "b"{
             r = .BAS
@@ -88,4 +91,28 @@ public func choixSensJoueur(_ joueur:Joueur) -> Sens{
         
     }
     return r!
+}
+
+func choixSensPossible(_ joueur:Joueur) -> [Sens]{
+    let choix = joueur.choixJoueur
+    let n = joueur.plateauJoueur.tableau.count-1
+    if choix.0 == 0 {
+        if choix.1 == 0 {
+            return [.BAS,.DROITE]
+        }else if choix.1 == n {
+            return [.BAS,.GAUCHE]
+        }else{
+            return [.BAS,.GAUCHE,.DROITE]
+        }
+    }else if choix.0 == n{
+        if choix.1 == 0 {
+            return [.HAUT,.DROITE]
+        }else if choix.1 == n {
+            return [.HAUT,.GAUCHE]
+        }else{
+            return [.HAUT,.GAUCHE,.DROITE]
+        }
+    }else{
+        return [.HAUT,.BAS,.GAUCHE,.DROITE]
+    }
 }
