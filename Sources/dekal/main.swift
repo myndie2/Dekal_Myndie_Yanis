@@ -3,25 +3,36 @@
 
 import dekalLib
 
-let TYPEPARTIE = choixTypePartie()
+let TYPEPARTIE:TypePartie = .SIMPLIFIEE //choixTypePartie()
 
 var j:Joueur = choixNomJoueur(TYPEPARTIE)
 var j2:Joueur = choixNomJoueur(TYPEPARTIE)
 
 var joueurs: [Joueur] = [j,j2]
 
-var defausse: [Carte?] = [Carte?](repeating: nil, count: 2)
-var tour: Int = 1
 
-// ditribution des cartes à chaque joueur
+var defausse: [Carte?] = [Carte?](repeating: nil, count: 2)
+// en faire une struct ?
+// var elements [Carte?]
+// init typePartie
+// func sort
+// func ajouter
+// func retirer(index)
+// var count
+// var isFull
+
+var tour: Int = 1
 
 // création du paquet de la partie.
 var paquet: Paquet = Paquet(in: TYPEPARTIE)
 paquet.melange()
-print(paquet.affiche())
+// ditribution des cartes à chaque joueur
 paquet.distribue(joueur: &joueurs)
 
 //print(afficherGrillesCoteACote([j,j,j,j]))
+
+
+//on trie la défausse.
 
 //partie
 while tour <= 9 {
@@ -31,26 +42,35 @@ while tour <= 9 {
 
     for k: Int in 0..<joueurs.count{ // choix des cartes
         
-        var jk = joueurs[k]
+        var jk = joueurs[k] // on stocke le joueur dans une variable.
         print("Tour de \(jk.nomJoueur)")
             //couleur
         print("\u{001b}[1;31m")//rouge gras
 
         print(affichePartie(joueurs, defausse))
-        //print(jk.affiche())
+        //print(jk.affiche)
         print("\u{001b}[0;0m") //reset couleur
         print("\(jk.nomJoueur), Choisissez votre carte, Tour \(tour)/9")
 
-        jk.choixJoueur = choixCarteJoueur(joueur: &jk)
-        defausse[k] = jk.defausse(in: jk.choixJoueur.0, in: jk.choixJoueur.1)
-
-        
-        //print(jk.affiche())
-        
-
-        joueurs[k] = jk
+        let carte = choixCarteJoueur(joueur: &jk)
+        print(jk.choixJoueur)
+        defausse[k] = carte // on met la carte dans la défausse 
+        joueurs[k] = jk // on actualise les changements dans le joueur
         
         print(affichePartie(joueurs, defausse))
+    }
+    // premier tour.
+    //ici defausse pleine.
+    if tour == 1 {
+        var defausseNonNil = defausse.compactMap { $0 } // retire les optionnel sur toutes les valeurs
+        var cardOrder = defausseNonNil.sorted() // trie de la liste en fonction de la valeur des cartes 
+        var playerOrder = [Joueur](repeating: Joueur(in: "tmp", in: .SIMPLIFIEE), count: joueurs.count) 
+        for i in 0..<cardOrder.count{
+            if cardOrder[i].appartiensA != nil {
+                playerOrder[i] = joueurs[cardOrder[i].appartiensA!-1] // on a l'ordre de jeu gràce aux cartes.
+            }
+        }
+        joueurs = playerOrder 
     }
 
     for k: Int in 0..<joueurs.count{ // choix des cartes dans la défausse puis chaque joueur pousse
@@ -58,13 +78,13 @@ while tour <= 9 {
         
         print("\(jk.nomJoueur), Choisissez une carte dans la défausse.")
         print(afficheDefausse(defausse))
-        var choix: Carte = choixDefausseJoueur(&defausse,&jk)
+        let choix: Carte = choixDefausseJoueur(&defausse,&jk)
 
         print("choisissez le sens dans lequel vous voulez pousser la carte.")
-        var sens: Sens = choixSensJoueur(jk)
+        let sens: Sens = choixSensJoueur(jk)
 
         print(sens)
-        jk.plateauJoueur = jk.plateauJoueur.pousse(in: choix, in: jk.choixJoueur.0, in: jk.choixJoueur.1, in: sens)
+        jk.pousse(in: choix, in: sens)
         
         joueurs[k] = jk
     }
@@ -75,9 +95,13 @@ while tour <= 9 {
 //calcul des points 
 print(afficherGrillesCoteACote(joueurs))
 var point : [Int] = [Int](repeating: 0, count: 2)
+var pointMax : Int = -1
 for i in 0..<joueurs.count{
     point[i]=joueurs[i].plateauJoueur.calculPointPlateau()
     print("\(joueurs[i].nomJoueur) : \(point[i])")
+    if point[i] > pointMax {
+        pointMax = i
+    }
 }
-
+print(joueurs[pointMax])
 
