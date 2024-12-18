@@ -6,7 +6,7 @@ protocol CarteProcotol{
     var estRetourne : Bool {get set} // Indique si la carte est retournée ou non. Pré : Initialisé False. 
     var estDefausse :  Bool {get set} // Indique si la carte est défaussé. Pré : initialisé false 
 
-    var appartiensA : Joueur? {get set}  //le numéro joueur à qui appartient la carte. Peut changer et être nul. Pré : nil
+    var appartiensA : Int? {get set}  //le numéro joueur à qui appartient la carte. Peut changer et être nul. Pré : nil
 
     // La carte est reliée à un numéro qui lui est associé   
     //Pré :  1 <= Int <= 10    
@@ -21,8 +21,7 @@ protocol CarteProcotol{
     //Résultat : ajoute 1 au nombre de carte défaussé.
     mutating func defausse()
 
-    func affiche() -> String      // affiche la carte
+    var affiche : String {get}      // affiche la carte
 
     //Renvoie supérieur inférieur ou égal selon la valeur de la carte par rappoprt à celle passée en paramètre 
-    func comparerCarte(in carte: Carte) -> Comparaison
 }
