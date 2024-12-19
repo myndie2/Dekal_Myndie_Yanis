@@ -49,6 +49,8 @@ Le projet est réalisé en plusieurs versions progressives pour intégrer les di
 - **Cartes :** Nombres de 1 à 10, en triple exemplaire.
 - **Objectif :** Implémenter les règles de base et vérifier la validité des coups.
 
+> [Version Simplifiée 1.0.1b](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/releases/v1.0.1b)
+
 #### **2. Deuxième étape : version standard**
 - **Plateau :** 4×4.
 - **Joueurs :** 2.
