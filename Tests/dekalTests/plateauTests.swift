@@ -4,11 +4,11 @@ import Testing
 @Test func testPlateau() async throws{
     var plateau : Plateau = Plateau(in:4)
 
-    print(plateau.affiche())
+    print(plateau.affiche)
     print(plateau.estPlein())
 
-    print(plateau.pousse(in: Carte(in: 7), in: 1, in: 1, in: .GAUCHE).affiche())
-    print(plateau.pousse(in: Carte(in: 7), in: 1, in: 1, in: .GAUCHE).affiche())
+    print(plateau.pousse(in: Carte(in: 7), in: 1, in: 1, in: .GAUCHE).affiche)
+    print(plateau.pousse(in: Carte(in: 7), in: 1, in: 1, in: .GAUCHE).affiche)
 
     plateau.pousse(in: Carte(in: 5), in: 1, in: 1, in: .BAS)
     plateau.pousse(in: Carte(in: 6), in: 1, in: 1, in: .BAS)
@@ -19,7 +19,7 @@ import Testing
     plateau.pousse(in: Carte(in: 9), in: 1, in: 1, in: .DROITE)
 
     plateau.pousse(in: Carte(in: 2), in: 1, in: 1, in: .HAUT)
-    print(plateau.pousse(in: Carte(in: 2), in: 1, in: 1, in: .HAUT).affiche())
+    print(plateau.pousse(in: Carte(in: 2), in: 1, in: 1, in: .HAUT).affiche)
 
     /*
     final state should be : 
@@ -40,6 +40,6 @@ import Testing
     plateau.pousse(in: Carte(in: 9), in: 0, in: 0, in: .DROITE)
 
     print(plateau.estPlein())
-    print(plateau.affiche())
+    print(plateau.affiche)
 }
 

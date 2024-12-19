@@ -61,7 +61,7 @@ var J1:Joueur = Joueur(in:"ok", in: .SIMPLIFIEE)
     joueur.plateauJoueur = p
     
     // Appel de la fonction `affiche` pour vérifier l'affichage
-    let affichage: String = joueur.affiche()
+    let affichage: String = joueur.affiche
     
     // Vérifications
     precondition(affichage.contains("Sophie"))
