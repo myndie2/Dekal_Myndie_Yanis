@@ -11,7 +11,7 @@ public func choixNomJoueur(_ typePartie: TypePartie) -> Joueur {
     return Joueur(in: choixNom!,in: typePartie) // retourne le joueur crée avec ce nom.
 }
 
-public func choixCarteJoueur(joueur: inout Joueur) -> (Int, Int) {
+public func choixCarteJoueur(joueur: inout Joueur) -> Carte{
     // Le joueur choisit une carte dans son plateau
     // revoie un tuple de la position choisie
     var x: Int? = nil
@@ -39,8 +39,7 @@ public func choixCarteJoueur(joueur: inout Joueur) -> (Int, Int) {
             print("En dehors de la grille ou carte déjà retournée. Essayez encore.")
         }
     }
-    joueur.plateauJoueur.defausseCarte(ligne: x!, colonne: y!)
-    return (x!, y!)
+    return joueur.defausse(in: x!, in: y!)
 }
 
 
