@@ -62,8 +62,8 @@ while tour <= 9 {
     // premier tour.
     //ici defausse pleine.
     if tour == 1 {
-        var defausseNonNil = defausse.compactMap { $0 } // retire les optionnel sur toutes les valeurs
-        var cardOrder = defausseNonNil.sorted() // trie de la liste en fonction de la valeur des cartes 
+        let defausseNonNil = defausse.compactMap { $0 } // retire les optionnel sur toutes les valeurs
+        let cardOrder = defausseNonNil.sorted() // trie de la liste en fonction de la valeur des cartes 
         var playerOrder = [Joueur](repeating: Joueur(in: "tmp", in: .SIMPLIFIEE), count: joueurs.count) 
         for i in 0..<cardOrder.count{
             if cardOrder[i].appartiensA != nil {
@@ -94,14 +94,15 @@ while tour <= 9 {
 
 //calcul des points 
 print(afficherGrillesCoteACote(joueurs))
-var point : [Int] = [Int](repeating: 0, count: 2)
-var pointMax : Int = -1
+var point : [Int] = [Int](repeating: 0, count: joueurs.count)
+var pointMin : Int = joueurs[0].scoreJoueur
 for i in 0..<joueurs.count{
-    point[i]=joueurs[i].plateauJoueur.calculPointPlateau()
+    point[i]=joueurs[i].scoreJoueur
     print("\(joueurs[i].nomJoueur) : \(point[i])")
-    if point[i] > pointMax {
-        pointMax = i
+    if point[i] > pointMin {
+        pointMin = i
     }
 }
-print(joueurs[pointMax])
+
+print(joueurs[pointMin].nomJoueur + " a gagné")
 

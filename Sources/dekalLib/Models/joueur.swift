@@ -2,7 +2,7 @@ public struct Joueur: JoueurProtocol {
     static var NombreJoueurCree : Int = 0 //variable propre à joueur indépendante de chaque joueur
     
     public let numeroJoueur: Int // numéro du joueur
-    internal var scoreJoueur: Int { return self.plateauJoueur.calculPointPlateau() }  // On associe un score à un joueur
+    public var scoreJoueur: Int { return self.plateauJoueur.calculPointPlateau }  // On associe un score à un joueur
 
     //temporairement public
     public var choixJoueur: (Int, Int) // Le choix du joueur. Change à chaque tour

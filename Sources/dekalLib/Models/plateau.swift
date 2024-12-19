@@ -94,7 +94,7 @@ public struct Plateau : PlateauProtocol {
         return str + bordureBas 
     }
     
-    public func calculPointPlateau() -> Int {
+    public var calculPointPlateau :  Int {
         //calcule le nombre de point du tableau dans l'état actuel
         // Pré : self.estPlein == true
         // Res : point : int >= 0

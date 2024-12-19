@@ -37,10 +37,10 @@ struct Partie {
         var min : JoueurProtocol = self.joueurs[0]
         var egalite : Int = 0
         for joueur:JoueurProtocol in self.joueurs {
-            if joueur.plateauJoueur.calculPointPlateau() < min.plateauJoueur.calculPointPlateau() {
+            if joueur.plateauJoueur.calculPointPlateau < min.plateauJoueur.calculPointPlateau {
                 egalite = 0
                 min = joueur
-            }else if joueur.plateauJoueur.calculPointPlateau() == min.plateauJoueur.calculPointPlateau()  {
+            }else if joueur.plateauJoueur.calculPointPlateau == min.plateauJoueur.calculPointPlateau {
                 egalite += 1 
             }
         }

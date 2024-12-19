@@ -31,7 +31,7 @@ import Testing
     score = 7+6+2+1 = 16
     */
 
-    print(plateau.calculPointPlateau())
+    print(plateau.calculPointPlateau)
 
     print(plateau.estPlein())
     plateau.tableau[0][0].defausse()
