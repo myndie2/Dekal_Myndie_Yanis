@@ -12,7 +12,7 @@ protocol PlateauProtocol{
     mutating func defausseCarte(ligne:Int,colonne:Int)  // defauuse la carte à la ligne ligne et la colonne colonne
     
     func estPlein()->Bool  //Parcours le tableau est vérifie qu'aucune des cases c'est "vide"
-    func calculPointPlateau : Int {get}   // revoie le nombre de point qu’un plateau contient.
+    var calculPointPlateau : Int {get}   // revoie le nombre de point qu’un plateau contient.
 
     // avec la position de du trou carte pousse selon le sens les cartes voisines dans vers cette position. 
     mutating func pousse(in carte:Carte,in ligne:Int,in colonne:Int,in sens:Sens) -> Self
