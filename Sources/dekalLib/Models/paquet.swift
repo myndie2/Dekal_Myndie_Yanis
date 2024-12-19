@@ -68,10 +68,10 @@ public struct Paquet : PaquetProtocol{
         }
 
 
-    public func affiche() -> String { // affiche une carte du paquet de cartes 
+    public var affiche:String { // affiche une carte du paquet de cartes 
         var string : String = ""
         for i in 0..<self.cartes.count{
-                string += String(self.cartes[i].affiche())
+                string += String(self.cartes[i].affiche)
             }
             string += "\n"
         return string
