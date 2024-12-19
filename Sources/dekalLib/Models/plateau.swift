@@ -33,8 +33,7 @@ public struct Plateau : PlateauProtocol {
         // Récupère et renvoie la carte à la position ligne colonne dans le tableau.
         // Pré :  0 > ligne/colonne > tableau.count-1
         // Résultat : c : Carte carte à la position ligne colonne dans le tableau du plateau.  
-        let c : Carte = self.tableau[ligne][colonne] // on verifie que la case n'est pas vide 
-        return c // 
+        return self.tableau[ligne][colonne] 
     }
 
     public mutating func defausseCarte(ligne:Int,colonne:Int){
@@ -43,7 +42,7 @@ public struct Plateau : PlateauProtocol {
         self.tableau[ligne][colonne].defausse() 
     }
     
-    public func affiche() -> String {
+    public var affiche : String {
         let lignes: Int = self.tableau.count
         let colonnes: Int = self.tableau.first?.count ?? 0
         
@@ -59,7 +58,7 @@ public struct Plateau : PlateauProtocol {
         
         for ligne: [Carte] in self.tableau {
             for (index,carte) in ligne.enumerated() {
-                let largeurCarte = carte.affiche().count
+                let largeurCarte = carte.affiche.count
                 largeursColonnes[index] = max(largeursColonnes[index], largeurCarte)
             }
         }
@@ -69,7 +68,7 @@ public struct Plateau : PlateauProtocol {
         // Fonction pour formater une ligne de tableau en fonction de la largeur de chaque colonne
         func ligneDetableau(_ tableau: [Carte]) -> String {
             return tableau.enumerated().map { (index, carte) in
-                let contenuCarte = carte.affiche()
+                let contenuCarte = carte.affiche
                 let padding = largeursColonnes[index] - contenuCarte.count
                 return "│" + contenuCarte + String(repeating: " ", count: padding)
             }.joined() + "│"
