@@ -7,7 +7,7 @@ protocol PaquetProtocol{
     mutating func melange()  //algorithme de mélange du tableau de carte 
     mutating func distribue(joueur:  inout [Joueur]) //remplissage du plateau de chaque joueur 
     mutating func pioche(in Joueur: Joueur) -> Carte  //fait piocher une carte au joueur
-    func affiche()->String  //le paquet s’affiche dans l’interface graphique  
+    var affiche:String {get}  //le paquet s’affiche dans l’interface graphique  
 
     init(in typePartie:TypePartie)
 }
