@@ -2,7 +2,7 @@ public func afficherGrillesCoteACote(_ grilles : [Joueur])-> String {
     var str = ""
     var splitGrilles : [[Substring]] = [[Substring]](repeating: [], count: grilles.count)
     for i in 0..<splitGrilles.count{
-        splitGrilles[i] = grilles[i].affiche().split(separator: "\n")
+        splitGrilles[i] = grilles[i].affiche.split(separator: "\n")
     }
     for i in 0..<splitGrilles[0].count{ 
         var ligne = ""
@@ -15,29 +15,33 @@ public func afficherGrillesCoteACote(_ grilles : [Joueur])-> String {
 }
 
 public func afficheDefausse(_ defausse:[Carte?])-> String{
-    var str = ""
 
-    // Bordure supérieure
-    let bordureHaut = "╭" + [String](repeating:String(repeating: "─", count: 3),count:defausse.count).joined(separator: "┬") + "╮"
-    str += bordureHaut + "\n"
-
-    
-
-    for i in defausse {
+    var bordureHaut = "╭"
+    var centre = ""
+    var bordureBas = "╰"
+    for i in 0..<defausse.count {
         // Afficher la ligne de tableau
-        if i != nil {
-            str += "│" + i!.affiche() 
+        if defausse[i] != nil {
+            bordureHaut += String(repeating: "─", count: defausse[i]!.affiche.count)
+            centre += "│" + defausse[i]!.affiche
+            bordureBas += String(repeating: "─", count: defausse[i]!.affiche.count)
         }else{
-            str += "│" + "   "
-        }
-        
+            bordureHaut += String(repeating: "─", count: 3)
+            centre += "│" + "   "
+            bordureBas += String(repeating: "─", count: 3)
+            
+        }   
         // Bordures de séparation entre les lignes
-    }
-    str += "│\n"
-    // Bordure inférieure
-    let bordureBas = "╰" + [String](repeating:String(repeating: "─", count: 3),count:defausse.count).joined(separator: "┴") + "╯"
+        if i < defausse.count - 1{ 
+            bordureHaut += "┬"
+            bordureBas  +=  "┴"
+        }
+    }   
+    centre += "|\n"
+    bordureHaut += "╮\n"
+    bordureBas += "╯"
     
-    return str + bordureBas
+    return bordureHaut + centre + bordureBas
 }
 
 public func affichePartie(_ grilles : [Joueur],_ defausse: [Carte?]) -> String{
