@@ -17,5 +17,5 @@ protocol PlateauProtocol{
     // avec la position de du trou carte pousse selon le sens les cartes voisines dans vers cette position. 
     mutating func pousse(in carte:Carte,in ligne:Int,in colonne:Int,in sens:Sens) -> Self
     
-    func affiche()->String  // Le plateau s’affiche
+    var affiche : String {get}  // Le plateau s’affiche
 }
