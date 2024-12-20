@@ -11,9 +11,12 @@ var carte2 = Carte(in: 10)
 
 @Test func testCarteComparaison() async throws {
     // Test de comparaisons.
-    precondition(carte1 > carte2 == False)
-    precondition(carte1 == carte2 == False)
-    precondition(carte2 > carte1 == True)                                                                                                            )
+    let a = carte1 > carte2 
+    precondition(a == false)
+    let b = carte1 == carte2
+    precondition(b == false)
+    let c = carte2 > carte1
+    precondition(c == true)
 }
 
 @Test func testCarteInit() async throws {
@@ -24,10 +27,10 @@ var carte2 = Carte(in: 10)
 
 @Test func testCartePose() async throws {
     // Test de pose.
-    
     precondition(carte1.pose(in: Joueur(in: "TEST", in: .SIMPLIFIEE)).estPose == true)
+    precondition(carte1.appartiensA! == 1)
     precondition(carte1.pose(in: Joueur(in: "TEST", in: .SIMPLIFIEE)).estRetourne == false)
-    precondition(carte1.appartiensA?.nomJoueur == "TEST")
+    precondition(carte1.appartiensA! == 2)
 }
 
 @Test func testCarteDefausse() async throws {
@@ -38,6 +41,10 @@ var carte2 = Carte(in: 10)
 }
 
 @Test func testCarteAffiche() async throws {
-    precondition(carte1.affiche == " 1 ")
+    var c = Carte(in: 10)
+    precondition(c.affiche == " X ")
+    c.pose(in: Joueur(in: "TEST", in: .SIMPLIFIEE))
+    c.defausse()
+    precondition(c.affiche == " 10 ")
 }
 
