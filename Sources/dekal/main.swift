@@ -38,10 +38,6 @@ var tour: Int = 1
 // -------------------------------Paquet-------------------------------
 
 // Création et mélange du paquet de cartes
-
-// -------------------------------Paquet-------------------------------
-
-// Création et mélange du paquet de cartes
 var paquet: Paquet = Paquet(in: TYPEPARTIE)
 paquet.melange()
 // ditribution des cartes à chaque joueur
@@ -81,7 +77,6 @@ while tour <= 16 {
         // le joueur choisit une carte
         // de 0 à 3 pour ligne et colonne
         let carte: Carte = choixCarteJoueur(joueur: &jk)
-        print(jk.choixJoueur)
 
         // on met la carte choisie dans la defausse du jeu
         defausse[k] = carte 
