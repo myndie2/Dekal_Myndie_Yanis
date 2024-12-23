@@ -42,7 +42,7 @@ protocol PlateauProtocol{
     init(in taille:Int)  
 
  
-// --------------------------Fonctions de modifications-------------------------
+// --------------------------Fonctions de modifications--------------------------
 
     // defausseCarte(l, c) défausse la carte situé à la ligne l et la colonne c
     // defausseCarte: Int x Int -> Plateau
@@ -58,5 +58,6 @@ protocol PlateauProtocol{
     //                sens est une direction valide
     // PostCondition : La carte est déplacée selon le sens spécifié (Haut, Bas, Gauche, Droite)
     mutating func pousse(in carte:Carte,in ligne:Int,in colonne:Int,in sens:Sens) -> Self
+
 
 }
