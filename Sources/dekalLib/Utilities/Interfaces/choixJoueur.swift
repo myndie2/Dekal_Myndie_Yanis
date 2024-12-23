@@ -115,7 +115,6 @@ public func choixSensJoueur(_ joueur:Joueur) -> Sens{
             x = readLine()!
         }
 
-        
     }
     return r!
 }
@@ -126,6 +125,7 @@ public func choixSensJoueur(_ joueur:Joueur) -> Sens{
 // choixSensPossible: Joueur -> [Sens]
 func choixSensPossible(_ joueur:Joueur) -> [Sens]{
     // Joueur -> [Sens]
+    // récupère la position du choix du joueur
     let choix = joueur.choixJoueur
     // taille du plateau
     let n = joueur.plateauJoueur.tableau.count-1
