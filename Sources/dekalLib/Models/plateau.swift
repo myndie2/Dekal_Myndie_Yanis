@@ -144,7 +144,7 @@ public struct Plateau : PlateauProtocol {
     }
     
    
-// ------------------------Fonctions d'accès - requête-------------------------
+// ------------------------Fonctions d'accès - requête--------------------------
 
     // getCarte(p, l, c) récupère la carte située à la ligne l et à la colonne c du plateau p
     // getCarte: Plateau x (Int, Int) -> Carte
