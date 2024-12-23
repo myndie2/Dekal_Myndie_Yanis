@@ -5,6 +5,12 @@ public struct Paquet : PaquetProtocol{
     // cartes(p) représente le paquet de cartes
     // cartes : Paquet -> [Carte]
     // PréCondition : le paquet p doit être valide et contenir des cartes
+
+// ------------------------Fonctions d'accès - propriété--------------------------
+
+    // cartes(p) représente le paquet de cartes
+    // cartes : Paquet -> [Carte]
+    // PréCondition : le paquet p doit être valide et contenir des cartes
     var cartes : [Carte] 
 
     // cartesPosees(p) retourne le nombre de cartes posées
