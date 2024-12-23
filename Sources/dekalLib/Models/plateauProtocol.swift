@@ -42,7 +42,7 @@ protocol PlateauProtocol{
     init(in taille:Int)  
 
  
-// --------------------------Fonctions de modifications--------------------------
+// --------------------------Fonctions de modifications-------------------------
 
     // defausseCarte(l, c) défausse la carte situé à la ligne l et la colonne c
     // defausseCarte: Int x Int -> Plateau
