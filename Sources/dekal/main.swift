@@ -36,8 +36,7 @@ paquet.distribue(joueur: &joueurs)
 
 //partie
 while tour <= 9 {
-    print(affichePartie(joueurs, defausse))
-    print("\u{001b}[1;0m")// fond blanc text noir 
+    print(affichePartie(joueurs, defausse)) 
     print("\u{001B}[2J") // nettoie le terminal
 
     for k: Int in 0..<joueurs.count{ // choix des cartes
@@ -45,15 +44,16 @@ while tour <= 9 {
         var jk = joueurs[k] // on stocke le joueur dans une variable.
         print("Tour de \(jk.nomJoueur)")
             //couleur
-        print("\u{001b}[1;31m")//rouge gras
+        
+        print("\u{001b}[1;\(31 + k)m")//rouge gras
 
         print(affichePartie(joueurs, defausse))
         //print(jk.affiche)
-        print("\u{001b}[0;0m") //reset couleur
+        print("\u{001b}[0m") //reset couleur
         print("\(jk.nomJoueur), Choisissez votre carte, Tour \(tour)/9")
 
         let carte = choixCarteJoueur(joueur: &jk)
-        print(jk.choixJoueur)
+        //print(jk.choixJoueur)
         defausse[k] = carte // on met la carte dans la défausse 
         joueurs[k] = jk // on actualise les changements dans le joueur
         
@@ -79,13 +79,9 @@ while tour <= 9 {
         print("\(jk.nomJoueur), Choisissez une carte dans la défausse.")
         print(afficheDefausse(defausse))
         let choix: Carte = choixDefausseJoueur(&defausse,&jk)
-
         print("choisissez le sens dans lequel vous voulez pousser la carte.")
         let sens: Sens = choixSensJoueur(jk)
-
-        print(sens)
         jk.pousse(in: choix, in: sens)
-        
         joueurs[k] = jk
     }
 
