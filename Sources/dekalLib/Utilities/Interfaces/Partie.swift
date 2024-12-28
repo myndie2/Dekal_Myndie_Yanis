@@ -1,3 +1,4 @@
+/**
 struct Partie {
     var nombreTour : Int 
     var nombreManche : Int 
@@ -53,3 +54,4 @@ struct Partie {
     // un cadre avec en haut le type de la partie le nombre de manche et le nombre de tour
     // a gauche du cadre on à le joueur 1. au milieu la défausse et à droite le joueur 2.
 }
+**/
