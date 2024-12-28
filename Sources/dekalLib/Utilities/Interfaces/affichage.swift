@@ -58,3 +58,11 @@ public func affichePartie(_ grilles : [Joueur],_ defausse: [Carte?]) -> String{
     }
     return str
 }
+
+public func afficheChoixPossible(_ choix:[Sens]) -> String{
+    var s: String = ""
+    for i: Sens in choix{
+        s += "- \(i)" + "\n"
+    }
+    return s
+}
