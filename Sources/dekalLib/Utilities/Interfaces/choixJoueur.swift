@@ -69,30 +69,38 @@ public func choixDefausseJoueur(_ defausse: inout [Carte?], _ joueur: inout Joue
 public func choixSensJoueur(_ joueur:Joueur) -> Sens{
     //permet au joueur de choisir dans quel sens il va pousser sa carte 
     //la position du choix du joueur détermine si le coup est possible.
+    //ne permet pas au joueur un autre choix que les choix possibles.
     var x:String = ""
     var r : Sens? = nil
     let csp = choixSensPossible(joueur)
     print("les choix possible sont :")
-    print(csp)
-    while r == nil{
-        if x == "haut" || x == "h" {
+    print(afficheChoixPossible(csp))
+    while r == nil {
+        // vérification de l'entrée.
+        if csp.contains(.HAUT) && (x == "haut" || x == "h"){
             r = .HAUT
-        }else if x == "bas" || x == "b"{
+        }else if csp.contains(.BAS) && (x == "bas" || x == "b"){
             r = .BAS
-        }else if x == "gauche" || x == "g"{
+        }else if csp.contains(.GAUCHE) && (x == "gauche" || x == "g"){
             r = .GAUCHE
-        }else if x == "droite" || x == "d"{
+        }else if csp.contains(.DROITE) && (x == "droite" || x == "d"){
             r = .DROITE
         }else {
             r = nil
             x = readLine()!
+            if x != "" {
+                print("choix non possible !")
+            }
         }
+
         
     }
     return r!
 }
 
+// à déplacer dans joueur.
 func choixSensPossible(_ joueur:Joueur) -> [Sens]{
+    // Joueur -> [Sens]
     let choix = joueur.choixJoueur
     let n = joueur.plateauJoueur.tableau.count-1
     if choix.0 == 0 {
