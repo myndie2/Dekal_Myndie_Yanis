@@ -49,14 +49,27 @@ public func affichePartie(_ grilles : [Joueur],_ defausse: [Carte?]) -> String{
     let defausseSplit = afficheDefausse(defausse).split(separator: "\n")
 
     var str = ""
-    for i in 0..<grillesSplit.count{
-        str += grillesSplit[i] 
-        if i>=grillesSplit.count-defausseSplit.count{
-            str += defausseSplit[i-grillesSplit.count+defausseSplit.count]
+    //on a la taille du terminal donc on affiche le jeu au centre.
+    if let ts: (columns: Int, rows: Int) = getTerminalSize(){
+        for i in 0..<grillesSplit.count{
+            str += String(repeating: " ", count: ts.columns / 2 - grillesSplit[0].count) + grillesSplit[i] 
+            if i>=grillesSplit.count-defausseSplit.count{
+                str += defausseSplit[i-grillesSplit.count+defausseSplit.count]
+            }
+
+            str += "\n"
         }
-        str += "\n"
+        return str
+    }else{
+        for i in 0..<grillesSplit.count{
+            str += grillesSplit[i] 
+            if i>=grillesSplit.count-defausseSplit.count{
+                str += defausseSplit[i-grillesSplit.count+defausseSplit.count]
+            }
+            str += "\n"
+        }
+        return str
     }
-    return str
 }
 
 public func afficheChoixPossible(_ choix:[Sens]) -> String{
@@ -66,3 +79,4 @@ public func afficheChoixPossible(_ choix:[Sens]) -> String{
     }
     return s
 }
+
