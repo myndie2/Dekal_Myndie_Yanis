@@ -30,7 +30,7 @@ public struct Paquet : PaquetProtocol{
         var string: String = ""
         for i: Int in 0..<self.cartes.count{
                 // ajout de l'affichage des cartes
-                string += String(self.cartes[i].affiche)
+                string += String(self.cartes[i].numeroCarte) + " "
             }
             // ajout d'une ligne à la fin 
             string += "\n"
@@ -85,7 +85,7 @@ public struct Paquet : PaquetProtocol{
     public mutating func melange() {  
         // on prend une copie du paquet pour effectuer le melange
         var carteMelangees: [Carte] = cartes  
-        for i: Int in 0..<carteMelangees.count { 
+    for i: Int in 0..<carteMelangees.count { 
             // cette ligne génére une valeur aléatoire entre 0 et carteMelangees.count - i
             let randomInt: Int = Int.random(in: 0..<(carteMelangees.count - i))
             // index aléatoire de la carte à echanger avec la carte i 
