@@ -10,23 +10,21 @@ import dekalLib
 // --------------------------Type de la partie--------------------------
 
 // Initialisation du type de la partie
-let TYPEPARTIE: TypePartie = .STANDARD 
+let TYPEPARTIE: TypePartie = .COMPLETE 
 
 
 // ------------------------------Joueurs ------------------------------
 
-// Choix du nom du joueur 1
-var j1: Joueur = choixNomJoueur(TYPEPARTIE)
-// Choix du nom du joueur 2
-var j2: Joueur = choixNomJoueur(TYPEPARTIE)
+// Choix du nombre de joueurs
+let nombreJoueurs: Int = choixNombreJoueur(in: TYPEPARTIE)
 // Tableau contenant les joueurs
-var joueurs: [Joueur] = [j1, j2]
+var joueurs: [Joueur] = demanderNomsJoueurs(nombreJoueurs: nombreJoueurs, typePartie: TYPEPARTIE)
 
 
 // ------------------------------Defausse------------------------------
 
 // Initialisation de la défausse (tableau de deux éléments vide)
-var defausse: [Carte?] = [Carte?](repeating: nil, count: 2)
+var defausse: [Carte?] = [Carte?](repeating: nil, count: nombreJoueurs)
 
 
 // -------------------------------Tours--------------------------------
@@ -77,7 +75,8 @@ while tour <= 16 {
         print("\(jk.nomJoueur), Choisissez votre carte, Tour \(tour)/16")
         // le joueur choisit une carte
         // de 0 à 3 pour ligne et colonne
-        let carte: Carte = choixCarteJoueur(joueur: &jk)
+        var carte: Carte = choixCarteJoueur(joueur: &jk)
+        carte.appartiensA = k + 1
         print(jk.choixJoueur)
 
         // on met la carte choisie dans la defausse du jeu
@@ -95,7 +94,7 @@ while tour <= 16 {
         // Trie de la liste des cartes par ordre croissant 
         let cardOrder: [Carte] = defausseNonNil.sorted() 
         // tableau pour stocker l'odre des joueurs
-        var playerOrder: [Joueur] = [Joueur](repeating: Joueur(in: "tmp", in: .SIMPLIFIEE), count: joueurs.count) 
+        var playerOrder: [Joueur] = [Joueur](repeating: Joueur(in: "tmp", in: .COMPLETE), count: joueurs.count) 
         // determination de l'ordre des joueurs en fonction de leurs cartes
         for i: Int in 0..<cardOrder.count{
             if cardOrder[i].appartiensA != nil {
@@ -116,8 +115,8 @@ while tour <= 16 {
         print("\(jk.nomJoueur), Choisissez une carte dans la défausse.")
         print(afficheDefausse(defausse))
         // Le joueur choisit une carte dans la defausse
-        let choix: Carte = choixDefausseJoueur(&defausse,&jk)
-
+        var choix: Carte = choixDefausseJoueur(&defausse,&jk)
+        choix.appartiensA = k + 1
         // Demande au joueur de chosir le sens dans lequel il veut pousser la carte
         print("choisissez le sens dans lequel vous voulez pousser la carte.")
         // Le joueur choisit le sens 
