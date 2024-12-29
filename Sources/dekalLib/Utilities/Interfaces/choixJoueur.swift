@@ -14,6 +14,22 @@ public func choixNomJoueur(_ typePartie: TypePartie) -> Joueur {
     return Joueur(in: choixNom!,in: typePartie) 
 }
 
+// demanderNomsJoueurs(n, t) permet aux joueurs (n joueurs) selon le type de partie t de saisir leur noms
+// demanderNomsJoueurs : Int x TypePartie -> [Joueur]
+// résultat: liste de joueurs initialisée avec les noms saisis
+public func demanderNomsJoueurs(nombreJoueurs: Int, typePartie: TypePartie) -> [Joueur] {
+    // initialisation d'une liste de joueurs avec des noms vide
+    var joueur: [Joueur] = [Joueur](repeating: Joueur(in: "", in: typePartie), count: nombreJoueurs)
+    for i: Int in 0..<nombreJoueurs {
+        print("Entrez le nom du joueur \(i + 1):")
+        // lecture de l'entrée de l'utilisateur, si un nom est fourni, on l'utilise pour créer le joueur
+        if let nom: String = readLine() {
+            joueur[i] = Joueur(in: nom, in: typePartie)
+        }
+    }
+    // retourne la liste de joueurs
+    return joueur
+}
 
 // choixCarteJoueur(j) permet au joueur j de choisir une carte dans son plateau
 // choixCarteJoueur: Joueur -> Carte                                                                 
