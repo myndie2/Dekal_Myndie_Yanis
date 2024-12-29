@@ -87,11 +87,12 @@ public struct Carte: CarteProcotol{
     // PostCondition: estDefausse == true
     //                estRetourne == true
     //                incrémente Paquet.cartesDefaussees et Paquet.cartesRetournees de 1
-    public mutating func defausse() {
+    public mutating func defausse() -> Self {
         self.estDefausse = true
         self.estRetourne = true
         Paquet.cartesDefaussees += 1
         Paquet.cartesRetournees += 1
+        return self
     }   
 
 }

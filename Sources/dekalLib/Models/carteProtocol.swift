@@ -64,6 +64,6 @@ protocol CarteProcotol{
     // PostCondition: estDefausse == true
     //                estRetourne == true
     //                incrémente Paquet.cartesDefaussees et Paquet.cartesRetournees de 1
-    mutating func defausse()
+    mutating func defausse() -> Self
 
 }
