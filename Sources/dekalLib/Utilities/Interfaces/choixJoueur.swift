@@ -88,9 +88,6 @@ public func choixSensJoueur(_ joueur:Joueur) -> Sens{
         }else {
             r = nil
             x = readLine()!
-            if x != "" {
-                print("choix non possible !")
-            }
         }
 
         
