@@ -38,10 +38,6 @@ var tour: Int = 1
 // -------------------------------Paquet-------------------------------
 
 // Création et mélange du paquet de cartes
-
-// -------------------------------Paquet-------------------------------
-
-// Création et mélange du paquet de cartes
 var paquet: Paquet = Paquet(in: TYPEPARTIE)
 paquet.melange()
 // ditribution des cartes à chaque joueur
