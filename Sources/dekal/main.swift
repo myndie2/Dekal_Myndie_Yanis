@@ -2,107 +2,174 @@
 // https://docs.swift.org/swift-book
 
 import dekalLib
+//-------------------------------------------------------------------------------------------------------------------------------------------------------
+// Initialisation de la partie
+//-------------------------------------------------------------------------------------------------------------------------------------------------------
 
-let TYPEPARTIE:TypePartie = .SIMPLIFIEE //choixTypePartie()
+// --------------------------Type de la partie--------------------------
 
-var j:Joueur = choixNomJoueur(TYPEPARTIE)
-var j2:Joueur = choixNomJoueur(TYPEPARTIE)
-
-var joueurs: [Joueur] = [j,j2]
+// Initialisation du type de la partie
+let TYPEPARTIE: TypePartie = .SIMPLIFIEE
 
 
-var defausse: [Carte?] = [Carte?](repeating: nil, count: 2)
-// en faire une struct ?
-// var elements [Carte?]
-// init typePartie
-// func sort
-// func ajouter
-// func retirer(index)
-// var count
-// var isFull
+// ------------------------------Joueurs ------------------------------
 
+// Choix du nom du joueur 1
+var j1: Joueur = choixNomJoueur(TYPEPARTIE)
+// Choix du nom du joueur 2
+var j2: Joueur = choixNomJoueur(TYPEPARTIE)
+// Tableau contenant les joueurs
+//var j3: Joueur = choixNomJoueur(TYPEPARTIE)
+var joueurs: [Joueur] = [j1, j2]
+
+
+// ------------------------------Defausse------------------------------
+
+// Initialisation de la défausse (tableau de deux éléments vide)
+var defausse: [Carte?] = [Carte?](repeating: nil, count: joueurs.count)
+
+
+// -------------------------------Tours--------------------------------
+
+// Initialisation du nombre de tours à 1
 var tour: Int = 1
 
-// création du paquet de la partie.
+
+// -------------------------------Paquet-------------------------------
+
+// Création et mélange du paquet de cartes
 var paquet: Paquet = Paquet(in: TYPEPARTIE)
 paquet.melange()
 // ditribution des cartes à chaque joueur
 paquet.distribue(joueur: &joueurs)
 
-//print(afficherGrillesCoteACote([j,j,j,j]))
-
-
-//on trie la défausse.
-
-//partie
+//-------------------------------------------------------------------------------------------------------------------------------------------------------
+// Déroulement de la partie
+//-------------------------------------------------------------------------------------------------------------------------------------------------------
 while tour <= 9 {
+    // Affichage de l'état actuel de la partie 
     print(affichePartie(joueurs, defausse))
-    print("\u{001b}[1;0m")// fond blanc text noir 
-    print("\u{001B}[2J") // nettoie le terminal
+    // nettoie le terminal après chaque tour.
+    print("\u{001B}[2J")
 
+// --------------------------Choix des cartes---------------------------
     for k: Int in 0..<joueurs.count{ // choix des cartes
         
         var jk = joueurs[k] // on stocke le joueur dans une variable.
         print("Tour de \(jk.nomJoueur)")
             //couleur
-        print("\u{001b}[1;31m")//rouge gras
+        
+        print("\u{001b}[1;\(31 + k)m")//couleur par joueur.
 
         print(affichePartie(joueurs, defausse))
-        //print(jk.affiche)
-        print("\u{001b}[0;0m") //reset couleur
+
+        print("\u{001b}[0m") //reset couleur
         print("\(jk.nomJoueur), Choisissez votre carte, Tour \(tour)/9")
 
         let carte = choixCarteJoueur(joueur: &jk)
-        print(jk.choixJoueur)
+        //print(jk.choixJoueur)
         defausse[k] = carte // on met la carte dans la défausse 
         joueurs[k] = jk // on actualise les changements dans le joueur
-        
         print(affichePartie(joueurs, defausse))
     }
-    // premier tour.
-    //ici defausse pleine.
+
+    // --------------------------Premier tour----------------------------
+
     if tour == 1 {
-        let defausseNonNil = defausse.compactMap { $0 } // retire les optionnel sur toutes les valeurs
-        let cardOrder = defausseNonNil.sorted() // trie de la liste en fonction de la valeur des cartes 
-        var playerOrder = [Joueur](repeating: Joueur(in: "tmp", in: .SIMPLIFIEE), count: joueurs.count) 
+        // retire les optionnel sur toutes les valeurs
+        let defausseNonNil: [Carte] = defausse.compactMap { $0 }
+        // Trie de la liste des cartes par ordre croissant 
+        var cardOrder: [Carte] = defausseNonNil.sorted()
+
+        //--------------------------Vérification de doublon dans la défausse--------------------------------
+        // si cartes i , j à la suite pareilles on pioche.
+        // tant que cartes pioché ne sont pas différentes, on repioche.
         for i in 0..<cardOrder.count{
+            for j in (i+1)..<cardOrder.count{
+                if cardOrder[i] == cardOrder[j] { 
+                    //joueur i
+                    //au tour 1 l'indice dans la liste des joueur correspond au numéro des joueurs.
+                    var p1 = paquet.pioche(in: joueurs[i])
+                    print("\(joueurs[cardOrder[i].appartiensA!-1].nomJoueur) pioche un\(p1.defausse().affiche)")
+                    //joueur j
+                    var p2 = paquet.pioche(in: joueurs[j])
+                    print("\(joueurs[cardOrder[j].appartiensA!-1].nomJoueur) pioche un\(p2.defausse().affiche)")
+                    while p1 == p2 {
+                        //joueur i
+                        p1 = paquet.pioche(in: joueurs[i])
+                        print("\(joueurs[cardOrder[i].appartiensA!-1].nomJoueur) pioche un\(p1.defausse().affiche)")
+                        //joueur j
+                        p2 = paquet.pioche(in: joueurs[j])
+                        print("\(joueurs[cardOrder[j].appartiensA!-1].nomJoueur) pioche un\(p2.defausse().affiche)")
+                    }
+                    if p1 > p2{
+                        let tmp = cardOrder[i]
+                        cardOrder[i] = cardOrder[j]
+                        cardOrder[j] = tmp
+                    }
+                }
+            }
+        } 
+        // tableau pour stocker l'odre des joueurs
+        var playerOrder: [Joueur] = [Joueur](repeating: Joueur(in: "tmp", in: .SIMPLIFIEE), count: joueurs.count) 
+        // determination de l'ordre des joueurs en fonction de leurs cartes
+        for i: Int in 0..<cardOrder.count{
             if cardOrder[i].appartiensA != nil {
-                playerOrder[i] = joueurs[cardOrder[i].appartiensA!-1] // on a l'ordre de jeu gràce aux cartes.
+                // on met à jour l'odre des joueurs
+                playerOrder[i] = joueurs[cardOrder[i].appartiensA!-1] 
             }
         }
         joueurs = playerOrder 
     }
 
-    for k: Int in 0..<joueurs.count{ // choix des cartes dans la défausse puis chaque joueur pousse
-        var jk = joueurs[k]
-        
+ // -------------Choix cartes defausse et sens de la poussée-------------
+
+    for k: Int in 0..<joueurs.count{ 
+        var jk: Joueur = joueurs[k]
+
+        // Demande au joueur de choisir une carte dans la defausse
+        // Soit 0, soit 1
         print("\(jk.nomJoueur), Choisissez une carte dans la défausse.")
         print(afficheDefausse(defausse))
+        // Le joueur choisit une carte dans la defausse
         let choix: Carte = choixDefausseJoueur(&defausse,&jk)
 
+        // Demande au joueur de chosir le sens dans lequel il veut pousser la carte
         print("choisissez le sens dans lequel vous voulez pousser la carte.")
+        // Le joueur choisit le sens 
+        // il faut repondre {bas ou haut ou droite ou gauche} suivant ce qui est proposé
         let sens: Sens = choixSensJoueur(jk)
 
-        print(sens)
         jk.pousse(in: choix, in: sens)
-        
         joueurs[k] = jk
     }
-
+    // on passe au tour suivant 
     tour += 1
 }
 
-//calcul des points 
+
+//-------------------------------------------------------------------------------------------------------------------------------------------------------
+// Fin de la partie, calcul des points
+//-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+//affichage des grilles des joueurs
 print(afficherGrillesCoteACote(joueurs))
+// tableau pour stocker les scores des joueurs
 var point : [Int] = [Int](repeating: 0, count: joueurs.count)
-var pointMin : Int = joueurs[0].scoreJoueur
-for i in 0..<joueurs.count{
+// variable pour stocker l'indice du joueur avec le score minimal
+var indexMin: Int = 0
+
+// Calcul des scores de chaque joueur et determination du gagnant 
+for i: Int in 0..<joueurs.count{
+    // on récupère le score du joueur
     point[i]=joueurs[i].scoreJoueur
+    // affichage des scores
     print("\(joueurs[i].nomJoueur) : \(point[i])")
-    if point[i] > pointMin {
-        pointMin = i
+    // si le score du joueur est inférieur au score actuel du gagnant
+    if point[i] < joueurs[indexMin].scoreJoueur {
+        indexMin = i
     }
 }
 
-print(joueurs[pointMin].nomJoueur + " a gagné")
-
+// affichage du nom du gagnant
+print(joueurs[indexMin].nomJoueur + " a gagné")
