@@ -52,7 +52,7 @@ public func affichePartie(_ grilles : [Joueur],_ defausse: [Carte?]) -> String{
     //on a la taille du terminal donc on affiche le jeu au centre.
     if let ts: (columns: Int, rows: Int) = getTerminalSize(){
         for i in 0..<grillesSplit.count{
-            str += String(repeating: " ", count: ts.columns / 2 - grillesSplit[0].count) + grillesSplit[i] 
+            str += String(repeating: " ", count: ts.columns / 2 - grillesSplit[0].count / 2 - defausseSplit[0].count / 2 ) + grillesSplit[i] 
             if i>=grillesSplit.count-defausseSplit.count{
                 str += defausseSplit[i-grillesSplit.count+defausseSplit.count]
             }
