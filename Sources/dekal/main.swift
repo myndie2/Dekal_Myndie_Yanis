@@ -2,7 +2,6 @@
 // https://docs.swift.org/swift-book
 
 import dekalLib
-
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
 // Initialisation de la partie
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -43,8 +42,6 @@ var paquet: Paquet = Paquet(in: TYPEPARTIE)
 paquet.melange()
 // ditribution des cartes à chaque joueur
 paquet.distribue(joueur: &joueurs)
-//print(paquet.affiche)
-
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
 // Déroulement de la partie
@@ -52,8 +49,9 @@ paquet.distribue(joueur: &joueurs)
 while tour <= 9 {
     // Affichage de l'état actuel de la partie 
     print(affichePartie(joueurs, defausse))
-    // nettoie le terminal
-    //print("\u{001B}[2J")
+    // nettoie le terminal après chaque tour.
+    print("\u{001B}[2J")
+
 // --------------------------Choix des cartes---------------------------
     for k: Int in 0..<joueurs.count{ // choix des cartes
         
@@ -84,18 +82,25 @@ while tour <= 9 {
         var cardOrder: [Carte] = defausseNonNil.sorted()
 
         //--------------------------Vérification de doublon dans la défausse--------------------------------
-        // si cartes i , j pareil on pioche
-        // tant que cartes pioché oas différentes, on repioche.
+        // si cartes i , j à la suite pareilles on pioche.
+        // tant que cartes pioché ne sont pas différentes, on repioche.
         for i in 0..<cardOrder.count{
             for j in (i+1)..<cardOrder.count{
-                if cardOrder[i] == cardOrder[j] {
+                if cardOrder[i] == cardOrder[j] { 
+                    //joueur i
+                    //au tour 1 l'indice dans la liste des joueur correspond au numéro des joueurs.
                     var p1 = paquet.pioche(in: joueurs[i])
                     print("\(joueurs[cardOrder[i].appartiensA!-1].nomJoueur) pioche un\(p1.defausse().affiche)")
+                    //joueur j
                     var p2 = paquet.pioche(in: joueurs[j])
                     print("\(joueurs[cardOrder[j].appartiensA!-1].nomJoueur) pioche un\(p2.defausse().affiche)")
                     while p1 == p2 {
+                        //joueur i
                         p1 = paquet.pioche(in: joueurs[i])
+                        print("\(joueurs[cardOrder[i].appartiensA!-1].nomJoueur) pioche un\(p1.defausse().affiche)")
+                        //joueur j
                         p2 = paquet.pioche(in: joueurs[j])
+                        print("\(joueurs[cardOrder[j].appartiensA!-1].nomJoueur) pioche un\(p2.defausse().affiche)")
                     }
                     if p1 > p2{
                         let tmp = cardOrder[i]
