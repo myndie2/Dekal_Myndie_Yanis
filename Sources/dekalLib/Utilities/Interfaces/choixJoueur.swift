@@ -119,7 +119,6 @@ public func choixSensJoueur(_ joueur:Joueur) -> Sens{
     return r!
 }
 
-// à déplacer dans joueur.
 
 // choixSensPossible(j) permet de déterminer les sens possibles dans lesquels le joueur j pourrait se déplacer
 // choixSensPossible: Joueur -> [Sens]
