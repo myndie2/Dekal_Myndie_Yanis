@@ -75,8 +75,6 @@ while tour <= 16 {
         // le joueur choisit une carte
         // de 0 à 3 pour ligne et colonne
         var carte: Carte = choixCarteJoueur(joueur: &jk)
-        carte.appartiensA = k + 1
-        print(jk.choixJoueur)
 
         // on met la carte choisie dans la defausse du jeu
         defausse[k] = carte 
