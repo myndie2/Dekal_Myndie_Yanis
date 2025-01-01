@@ -249,7 +249,7 @@ public struct Plateau : PlateauProtocol {
             // On déplace la carte vers la droite
             case .DROITE:
                 // on vérifie que la ligne n'est pas la dernière ligne
-                guard ligne != n-1 else {return self} 
+                guard colonne != n-1 else {return self} 
                 // on stocke la carte de droite
                 var temp0 : Carte = self.tableau[ligne][n-1] 
                 // on la remplace par la carte en paramètre
