@@ -20,6 +20,7 @@ public func choixNomJoueur(_ typePartie: TypePartie) -> Joueur {
 public func demanderNomsJoueurs(nombreJoueurs: Int, typePartie: TypePartie) -> [Joueur] {
     // initialisation d'une liste de joueurs avec des noms vide
     var joueur: [Joueur] = [Joueur](repeating: Joueur(in: "", in: typePartie), count: nombreJoueurs)
+    Joueur.NombreJoueurCree -= 1
     for i: Int in 0..<nombreJoueurs {
         print("Entrez le nom du joueur \(i + 1):")
         // lecture de l'entrée de l'utilisateur, si un nom est fourni, on l'utilise pour créer le joueur
