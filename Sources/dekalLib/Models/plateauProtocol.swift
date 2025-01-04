@@ -59,4 +59,5 @@ protocol PlateauProtocol{
     // PostCondition : La carte est déplacée selon le sens spécifié (Haut, Bas, Gauche, Droite)
     mutating func pousse(in carte:Carte,in ligne:Int,in colonne:Int,in sens:Sens) -> Self
 
+
 }

@@ -2,6 +2,7 @@
 // https://docs.swift.org/swift-book
 
 import dekalLib
+
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
 // Initialisation de la partie
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -9,7 +10,7 @@ import dekalLib
 // --------------------------Type de la partie--------------------------
 
 // Initialisation du type de la partie
-let TYPEPARTIE: TypePartie = .SIMPLIFIEE
+let TYPEPARTIE: TypePartie = .STANDARD 
 
 
 // ------------------------------Joueurs ------------------------------
@@ -19,7 +20,6 @@ var j1: Joueur = choixNomJoueur(TYPEPARTIE)
 // Choix du nom du joueur 2
 var j2: Joueur = choixNomJoueur(TYPEPARTIE)
 // Tableau contenant les joueurs
-//var j3: Joueur = choixNomJoueur(TYPEPARTIE)
 var joueurs: [Joueur] = [j1, j2]
 
 
@@ -43,10 +43,15 @@ paquet.melange()
 // ditribution des cartes à chaque joueur
 paquet.distribue(joueur: &joueurs)
 
+
+
+
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
 // Déroulement de la partie
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
-while tour <= 9 {
+
+// Le jeu se passe pendant 16 tours
+while tour <= 16 {
     // Affichage de l'état actuel de la partie 
     print(affichePartie(joueurs, defausse))
     // nettoie le terminal après chaque tour.
@@ -61,15 +66,22 @@ while tour <= 9 {
         
         print("\u{001b}[1;\(31 + k)m")//couleur par joueur.
 
-        print(affichePartie(joueurs, defausse))
+        //change la couleur du texte en rouge gras
+        print("\u{001b}[1;31m")
+        print(affichePartie(joueurs, defausse)) 
+        //reset de la couleur du texte
+        print("\u{001b}[0;0m") 
 
-        print("\u{001b}[0m") //reset couleur
-        print("\(jk.nomJoueur), Choisissez votre carte, Tour \(tour)/9")
+        //demande au joueur de choisir une carte
+        print("\(jk.nomJoueur), Choisissez votre carte, Tour \(tour)/16")
+        // le joueur choisit une carte
+        // de 0 à 3 pour ligne et colonne
+        let carte: Carte = choixCarteJoueur(joueur: &jk)
 
-        let carte = choixCarteJoueur(joueur: &jk)
-        //print(jk.choixJoueur)
-        defausse[k] = carte // on met la carte dans la défausse 
-        joueurs[k] = jk // on actualise les changements dans le joueur
+        // on met la carte choisie dans la defausse du jeu
+        defausse[k] = carte 
+        // on actualise les informations du joueur
+        joueurs[k] = jk  
         print(affichePartie(joueurs, defausse))
     }
 
