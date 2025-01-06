@@ -49,17 +49,21 @@ Le projet est réalisé en plusieurs versions progressives pour intégrer les di
 - **Cartes :** Nombres de 1 à 10, en triple exemplaire.
 - **Objectif :** Implémenter les règles de base et vérifier la validité des coups.
 
-> [Version Simplifiée 1.0.1b](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/releases/v1.0.1b)
+> [Version Simplifiée](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/releases/v1.0.4hf)
 
 #### **2. Deuxième étape : version standard**
 - **Plateau :** 4×4.
 - **Joueurs :** 2.
 - **Cartes :** 6 exemplaires par valeur.
 
+> [Version Standard](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/releases/v1.1.1hf)
+
 #### **3. Troisième étape : version complète**
 - **Plateau :** Toujours 4×4.
 - **Joueurs :** 2 à 4.
 - **Cartes :** 10 exemplaires par valeur.
+
+> [Version Complète](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/releases/v1.2.0)
 
 #### **4. Quatrième étape : version améliorée**
 - Ajout de l'affichage des coups possibles.
