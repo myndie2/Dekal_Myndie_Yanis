@@ -26,7 +26,7 @@ struct winsize: Codable {
 
 func getTerminalSize() -> (columns: Int, rows: Int)? {
     var w = winsize()
-    if ioctl(STDOUT_FILENO, TIOCGWINSZ, &w) == 0 {
+    if ioctl(STDOUT_FILENO, UInt(TIOCGWINSZ), &w) == 0 {
         return (columns: Int(w.ws_col), rows: Int(w.ws_row))
     } else {
         return nil
@@ -45,7 +45,7 @@ struct winsize: Codable {
 
 func getTerminalSize() -> (columns: Int, rows: Int)? {
     var w = winsize()
-    if ioctl(STDOUT_FILENO, TIOCGWINSZ, &w) == 0 {
+    if ioctl(STDOUT_FILENO, UInt(TIOCGWINSZ), &w) == 0 {
         return (columns: Int(w.ws_col), rows: Int(w.ws_row))
     } else {
         return nil
