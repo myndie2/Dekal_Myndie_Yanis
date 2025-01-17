@@ -1,17 +1,11 @@
-public struct Paquet : PaquetProtocol{
+public struct Paquet : PaquetProtocol, CustomStringConvertible{
 
 // ------------------------Fonctions d'accès - propriété--------------------------
 
     // cartes(p) représente le paquet de cartes
     // cartes : Paquet -> [Carte]
     // PréCondition : le paquet p doit être valide et contenir des cartes
-
-// ------------------------Fonctions d'accès - propriété--------------------------
-
-    // cartes(p) représente le paquet de cartes
-    // cartes : Paquet -> [Carte]
-    // PréCondition : le paquet p doit être valide et contenir des cartes
-    var cartes : [Carte] 
+    private var cartes : [Carte]
 
     // cartesPosees(p) retourne le nombre de cartes posées
     // cartesPosees : Paquet -> Int
@@ -31,7 +25,7 @@ public struct Paquet : PaquetProtocol{
     // affiche(p) retourne une chaîne représentant l'état actuel des cartes dans le paquet
     // affiche : Paquet -> String
     // PréCondition : le paquet p est initialisé
-    public var affiche:String { 
+    public var description:String { 
         // initialisation d'une chaine qui contiendra l'affichage des cartes
         var string: String = ""
         for i: Int in 0..<self.cartes.count{
@@ -113,11 +107,11 @@ public struct Paquet : PaquetProtocol{
         var indexCarte: Int = 0
         for i: Int in 0..<joueur.count {
             // parcourt les lignes du plateau du joueur  
-            for ligne: Int in 0..<joueur[i].plateauJoueur.tableau.count {  
+            for ligne: Int in 0..<joueur[i].plateauJoueur.taille {  
                 // parcourt les colonnes du plateau du joueur
-                for colonne: Int in 0..<joueur[i].plateauJoueur.tableau.count { 
+                for colonne: Int in 0..<joueur[i].plateauJoueur.taille { 
                     // on pose la carte du paquet sur le plateau du joeur
-                    joueur[i].plateauJoueur.tableau[ligne][colonne] = cartes[indexCarte].pose(in: joueur[i])  
+                    joueur[i].plateauJoueur.setCarte(ligne:ligne,colonne:colonne,carte:cartes[indexCarte].pose(in: joueur[i])) 
                     // on passe à la carte suivantedu paquet
                     indexCarte = indexCarte + 1
                 }
