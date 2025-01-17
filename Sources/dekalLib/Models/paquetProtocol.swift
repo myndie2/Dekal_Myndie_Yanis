@@ -1,11 +1,6 @@
-protocol PaquetProtocol{
+protocol PaquetProtocol,CustomStringConvertible{
 
 // ------------------------Fonctions d'accès - propriété--------------------------
-
-    // cartes(p) représente le paquet de cartes
-    // cartes : Paquet -> [Carte]
-    // PréCondition : le paquet p doit être valide et contenir des cartes
-    var cartes : [Carte] { get } 
 
     // cartesPosees(p) retourne le nombre de cartes posées
     // cartesPosees : Paquet -> Int
@@ -21,11 +16,6 @@ protocol PaquetProtocol{
     // cartesRetournees : Paquet -> Int
     // PréCondition : le paquet p est initialisé 
     static var cartesRetournees : Int {get set } 
-
-    // affiche(p) retourne une chaîne représentant l'état actuel des cartes dans le paquet
-    // affiche : Paquet -> String
-    // PréCondition : le paquet p est initialisé
-    var affiche:String {get} 
 
 
 // --------------------------Fonction de création--------------------------
