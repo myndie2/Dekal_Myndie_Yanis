@@ -1,4 +1,4 @@
-public struct Carte: CarteProcotol{
+public struct Carte: CarteProcotol,CustomStringConvertible{
 
 // ------------------------Fonctions d'accès - propriété--------------------------
 
@@ -34,7 +34,7 @@ public struct Carte: CarteProcotol{
         
     // affiche(c) retourne une chaine représentant l'état de la carte c
     // affiche: Carte -> String
-    public var affiche:String {
+    public var description:String {
         // si estRetourne = true, affiche le numéro de la carte
         if self.estRetourne {
             return " \(numeroCarte) "
