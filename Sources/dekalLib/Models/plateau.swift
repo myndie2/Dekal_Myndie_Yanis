@@ -1,11 +1,14 @@
-public struct Plateau : PlateauProtocol {
+public struct Plateau : CustomStringConvertible,PlateauProtocol {
 
-// ------------------------Fonctions d'accès - propriété--------------------------
+// ------------------------Fonctions d'accès - propriété-------------------------
 
     // tableau(p) retourne une matrice représentant l'état du plateau p
     // tableau: Plateau -> [[Carte]]
     // PréCondition : Le plateau est un tableau rempli de cartes
-    var tableau: [[Carte]]
+    private var tableau: [[Carte]]
+
+    // taille du plateu
+    public var taille : Int {self.tableau.count}
 
     // calculPointPlateau(p) calcul le nombre total de point sur le plateau p
     // calculPointPlateau: Plateau -> Int
@@ -80,7 +83,7 @@ public struct Plateau : PlateauProtocol {
     // affiche(p) affiche le plateau p sous forme d'une chaine
     // affiche: Plateau -> String
     // Précondition : le tableau est initialisé
-    public var affiche : String {
+    public var description : String {
         // on récupère le nombre de ligne dans le plateau                                            
         let lignes: Int = self.tableau.count
         // on récupère le nombre de colonne dans le plateau, 0 si aucune colonne
@@ -102,7 +105,7 @@ public struct Plateau : PlateauProtocol {
         for ligne: [Carte] in self.tableau {
             for (index,carte) in ligne.enumerated() {
                 // calcul de la largeur de la carte (nombre de caractère)
-                let largeurCarte = carte.affiche.count
+                let largeurCarte = carte.description.count
                 largeursColonnes[index] = max(largeursColonnes[index], largeurCarte)
             }
         }
@@ -111,7 +114,7 @@ public struct Plateau : PlateauProtocol {
         func ligneDetableau(_ tableau: [Carte]) -> String {
             return tableau.enumerated().map { (index, carte) in
                 // récupère la chaine affichée pour chaque carte
-                let contenuCarte = carte.affiche
+                let contenuCarte = carte.description
                 // calcul de l'espace pour l'alignement
                 let padding = largeursColonnes[index] - contenuCarte.count
                 // ajoute le padding à la carte
@@ -169,6 +172,10 @@ public struct Plateau : PlateauProtocol {
 
 
 // --------------------------Fonctions de modifications--------------------------
+
+    public mutating func setCarte(ligne: Int,colonne : Int,carte : Carte) {
+        self.tableau[ligne][colonne] = carte
+    }
 
     // defausseCarte(l, c) défausse la carte situé à la ligne l et la colonne c
     // defausseCarte: Int x Int -> Plateau
