@@ -1,4 +1,4 @@
-protocol JoueurProtocol{
+protocol JoueurProtocol : CustomStringConvertible{
 
 // ------------------------Fonctions d'accès - propriété--------------------------
 
@@ -25,10 +25,6 @@ protocol JoueurProtocol{
     // choixJoueur(j) retourne le choix du joueur j
     // choixJoueur : Joueur -> (Int, Int)
     var choixJoueur : (Int,Int) { get set } 
-
-    // affiche(j) affiche une représentation textuelle du joueur j
-    // affiche : Joueur -> String
-    var affiche: String {get}
 
 
 // --------------------------Fonction de création--------------------------

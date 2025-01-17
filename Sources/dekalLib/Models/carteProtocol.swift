@@ -1,4 +1,4 @@
-protocol CarteProcotol{
+protocol CarteProcotol : CustomStringConvertible{
 
 // ------------------------Fonctions d'accès - propriété--------------------------
 
@@ -30,12 +30,7 @@ protocol CarteProcotol{
     // appartiensA : Carte -> Joueur?
     // Précondition: peut etre nil si la carte n'est pas associée à un joueur
     // PostCondition: après l'appel à pose(), on stocke le numéro du joueur associé
-    var appartiensA : Int? {get set} 
-
-    // affiche(c) retourne une chaine représentant l'état de la carte c
-    // affiche: Carte -> String 
-    var affiche : String {get}   
-
+    var appartiensA : Int? {get set}  
 
 // --------------------------Fonction de création--------------------------
 
