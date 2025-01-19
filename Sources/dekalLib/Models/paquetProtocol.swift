@@ -1,4 +1,4 @@
-protocol PaquetProtocol,CustomStringConvertible{
+protocol PaquetProtocol : CustomStringConvertible{
 
 // ------------------------Fonctions d'accès - propriété--------------------------
 
