@@ -34,11 +34,11 @@ public struct Joueur: JoueurProtocol,CustomStringConvertible {
     public var description: String {
         var str: String
         // calcul des espaces à ajouter avant et après le nom pour centrer le nom du joueur
-        str = String(repeating: " ", count: (4 * (plateauJoueur.taille - self.nomJoueur.count + 1)) / 2)
+        str = String(repeating: " ", count: ( (4 * plateauJoueur.taille - self.nomJoueur.count + 1)) / 2)
         // ajout du nom du joueur centré dans la chaîne
         str += self.nomJoueur
         // ajout d'espaces après le nom pour compléter le centrage
-        str += String(repeating: " ", count: (4 * (plateauJoueur.taille - self.nomJoueur.count + 1)) / 2) + "\n"
+        str += String(repeating: " ", count: ( (4 * plateauJoueur.taille - self.nomJoueur.count + 1)) / 2) + "\n"
         // affichage du plateau du joueur sous le nom du joueur
         str += self.plateauJoueur.description
         return str
