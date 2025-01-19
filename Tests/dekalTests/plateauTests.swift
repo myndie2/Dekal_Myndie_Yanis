@@ -1,3 +1,11 @@
+// Test des fonctions de Plateau
+
+/*
+Le code ici n'est pas fait pour être executé.
+Il s'agit de code déjà executé pour réaliser les tests de chaque fonctions de chaque classe.
+On vérifie chaque méthode.
+*/
+
 import Testing
 @testable import dekalLib
 
