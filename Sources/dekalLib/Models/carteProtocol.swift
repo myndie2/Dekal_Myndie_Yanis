@@ -1,3 +1,6 @@
+// Ce type représente une carte associée à un numéro unique compris entre 1 et 10
+// tout en gérant ces différents états (posé, retourné, defaussé) ainsi que son association éventuelle à un joueur
+
 protocol CarteProcotol{
 
 // ------------------------Fonctions d'accès - propriété--------------------------

@@ -1,3 +1,7 @@
+// Ces fonctions permettent de gérer la création des joueur avec un nom qu'ils auront choisi
+// ainsi que le choix des cartes pendant la partie
+
+
 // choixNomJoueur(t) crée un joueur avec un nom, pour un type de partie t spécifique
 // choixNomJoueur: TypePartie -> Joueur
 public func choixNomJoueur(_ typePartie: TypePartie) -> Joueur {

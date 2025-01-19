@@ -1,3 +1,6 @@
+// Le type Partie modélise une partie de jeu, en suivant les manches, les joueurs et la défausse
+// Il gère la progression du jeu et retourne le nom du joueur gagnant
+
 protocol PartieProtocol {
     
 // ------------------------Fonctions d'accès - propriété--------------------------

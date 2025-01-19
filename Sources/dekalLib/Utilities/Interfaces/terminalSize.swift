@@ -1,3 +1,5 @@
+// Ce code détermine la taille du terminal en fonction du système d'exploitation 
+
 import Foundation
 
 #if os(Windows)
