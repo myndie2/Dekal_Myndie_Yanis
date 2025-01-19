@@ -7,24 +7,30 @@ import dekalLib
 // Initialisation de la partie
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
 
+//fond blanc devant noir.
+print("\u{001b}[30;47m")
+print("\u{001B}[2J")
+
 // --------------------------Type de la partie--------------------------
 
 // Initialisation du type de la partie
-let TYPEPARTIE: TypePartie = .COMPLETE 
+let TYPEPARTIE: TypePartie = .STANDARD 
 
 
 // ------------------------------Joueurs ------------------------------
 
-// Choix du nombre de joueurs
-let nombreJoueurs: Int = choixNombreJoueur(in: TYPEPARTIE)
+// Choix du nom du joueur 1
+var j1: Joueur = choixNomJoueur(TYPEPARTIE)
+// Choix du nom du joueur 2
+var j2: Joueur = choixNomJoueur(TYPEPARTIE)
 // Tableau contenant les joueurs
-var joueurs: [Joueur] = demanderNomsJoueurs(nombreJoueurs: nombreJoueurs, typePartie: TYPEPARTIE)
+var joueurs: [Joueur] = [j1, j2]
 
 
 // ------------------------------Defausse------------------------------
 
 // Initialisation de la défausse (tableau de deux éléments vide)
-var defausse: [Carte?] = [Carte?](repeating: nil, count: nombreJoueurs)
+var defausse: [Carte?] = [Carte?](repeating: nil, count: joueurs.count)
 
 
 // -------------------------------Tours--------------------------------
@@ -60,21 +66,18 @@ while tour <= 16 {
         
         var jk = joueurs[k] // on stocke le joueur dans une variable.
         print("Tour de \(jk.nomJoueur)")
-            //couleur
-        
-        print("\u{001b}[1;\(31 + k)m")//couleur par joueur.
 
         //change la couleur du texte en rouge gras
-        print("\u{001b}[1;31m")
+        print("\u{001b}[\(31 + k),47m")//couleur par joueur.
         print(affichePartie(joueurs, defausse)) 
         //reset de la couleur du texte
-        print("\u{001b}[0;0m") 
+        print("\u{001b}[30;47m") 
 
         //demande au joueur de choisir une carte
         print("\(jk.nomJoueur), Choisissez votre carte, Tour \(tour)/16")
         // le joueur choisit une carte
         // de 0 à 3 pour ligne et colonne
-        var carte: Carte = choixCarteJoueur(joueur: &jk)
+        let carte: Carte = choixCarteJoueur(joueur: &jk)
 
         // on met la carte choisie dans la defausse du jeu
         defausse[k] = carte 
@@ -100,17 +103,17 @@ while tour <= 16 {
                     //joueur i
                     //au tour 1 l'indice dans la liste des joueur correspond au numéro des joueurs.
                     var p1 = paquet.pioche(in: joueurs[i])
-                    print("\(joueurs[cardOrder[i].appartiensA!-1].nomJoueur) pioche un\(p1.defausse().affiche)")
+                    print("\(joueurs[cardOrder[i].appartiensA!-1].nomJoueur) pioche un\(p1.defausse().description)")
                     //joueur j
                     var p2 = paquet.pioche(in: joueurs[j])
-                    print("\(joueurs[cardOrder[j].appartiensA!-1].nomJoueur) pioche un\(p2.defausse().affiche)")
+                    print("\(joueurs[cardOrder[j].appartiensA!-1].nomJoueur) pioche un\(p2.defausse().description)")
                     while p1 == p2 {
                         //joueur i
                         p1 = paquet.pioche(in: joueurs[i])
-                        print("\(joueurs[cardOrder[i].appartiensA!-1].nomJoueur) pioche un\(p1.defausse().affiche)")
+                        print("\(joueurs[cardOrder[i].appartiensA!-1].nomJoueur) pioche un\(p1.defausse().description)")
                         //joueur j
                         p2 = paquet.pioche(in: joueurs[j])
-                        print("\(joueurs[cardOrder[j].appartiensA!-1].nomJoueur) pioche un\(p2.defausse().affiche)")
+                        print("\(joueurs[cardOrder[j].appartiensA!-1].nomJoueur) pioche un\(p2.defausse().description)")
                     }
                     if p1 > p2{
                         let tmp = cardOrder[i]
@@ -121,7 +124,7 @@ while tour <= 16 {
             }
         } 
         // tableau pour stocker l'odre des joueurs
-        var playerOrder: [Joueur] = [Joueur](repeating: Joueur(in: "tmp", in: .COMPLETE), count: joueurs.count) 
+        var playerOrder: [Joueur] = [Joueur](repeating: Joueur(in: "tmp", in: .SIMPLIFIEE), count: joueurs.count) 
         // determination de l'ordre des joueurs en fonction de leurs cartes
         for i: Int in 0..<cardOrder.count{
             if cardOrder[i].appartiensA != nil {
@@ -142,8 +145,8 @@ while tour <= 16 {
         print("\(jk.nomJoueur), Choisissez une carte dans la défausse.")
         print(afficheDefausse(defausse))
         // Le joueur choisit une carte dans la defausse
-        var choix: Carte = choixDefausseJoueur(&defausse,&jk)
-        choix.appartiensA = k + 1
+        let choix: Carte = choixDefausseJoueur(&defausse,&jk)
+
         // Demande au joueur de chosir le sens dans lequel il veut pousser la carte
         print("choisissez le sens dans lequel vous voulez pousser la carte.")
         // Le joueur choisit le sens 
@@ -183,3 +186,5 @@ for i: Int in 0..<joueurs.count{
 
 // affichage du nom du gagnant
 print(joueurs[indexMin].nomJoueur + " a gagné")
+
+print("\u{001b}[0;0m")
