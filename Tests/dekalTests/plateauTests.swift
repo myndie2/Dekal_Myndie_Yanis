@@ -1,14 +1,21 @@
+// Test des fonctions de Plateau
+
+/*
+Le code ici n'est pas fait pour être executé.
+Il s'agit de code déjà executé pour réaliser les tests de chaque fonctions de chaque classe.
+On vérifie chaque méthode.
+*/
+
 import Testing
 @testable import dekalLib
 
 @Test func testPlateau() async throws{
     var plateau : Plateau = Plateau(in:4)
 
-    print(plateau.affiche)
-    print(plateau.estPlein())
+    print(plateau)
 
-    print(plateau.pousse(in: Carte(in: 7), in: 1, in: 1, in: .GAUCHE).affiche)
-    print(plateau.pousse(in: Carte(in: 7), in: 1, in: 1, in: .GAUCHE).affiche)
+    print(plateau.pousse(in: Carte(in: 7), in: 1, in: 1, in: .GAUCHE))
+    print(plateau.pousse(in: Carte(in: 7), in: 1, in: 1, in: .GAUCHE))
 
     plateau.pousse(in: Carte(in: 5), in: 1, in: 1, in: .BAS)
     plateau.pousse(in: Carte(in: 6), in: 1, in: 1, in: .BAS)
@@ -19,7 +26,7 @@ import Testing
     plateau.pousse(in: Carte(in: 9), in: 1, in: 1, in: .DROITE)
 
     plateau.pousse(in: Carte(in: 2), in: 1, in: 1, in: .HAUT)
-    print(plateau.pousse(in: Carte(in: 2), in: 1, in: 1, in: .HAUT).affiche)
+    print(plateau.pousse(in: Carte(in: 2), in: 1, in: 1, in: .HAUT))
 
     /*
     final state should be : 
@@ -33,13 +40,12 @@ import Testing
 
     print(plateau.calculPointPlateau)
 
-    print(plateau.estPlein())
-    plateau.tableau[0][0].defausse()
-    print(plateau.estPlein())
+    print(plateau)
+    plateau.defausseCarte(ligne: 0, colonne: 0)
+    print(plateau)
 
     plateau.pousse(in: Carte(in: 9), in: 0, in: 0, in: .DROITE)
 
-    print(plateau.estPlein())
-    print(plateau.affiche)
+    print(plateau)
 }
 

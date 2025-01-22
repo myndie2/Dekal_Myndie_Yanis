@@ -1,4 +1,8 @@
-public struct Carte: CarteProcotol{
+// Ce type représente une carte associée à un numéro unique compris entre 1 et 10
+// tout en gérant ces différents états (posé, retourné, defaussé) ainsi que son association éventuelle à un joueur
+
+public struct Carte: CarteProcotol,CustomStringConvertible{
+
 
 // ------------------------Fonctions d'accès - propriété--------------------------
 
@@ -34,7 +38,7 @@ public struct Carte: CarteProcotol{
         
     // affiche(c) retourne une chaine représentant l'état de la carte c
     // affiche: Carte -> String
-    public var affiche:String {
+    public var description:String {
         // si estRetourne = true, affiche le numéro de la carte
         if self.estRetourne {
             return " \(numeroCarte) "
@@ -87,12 +91,11 @@ public struct Carte: CarteProcotol{
     // PostCondition: estDefausse == true
     //                estRetourne == true
     //                incrémente Paquet.cartesDefaussees et Paquet.cartesRetournees de 1
-    public mutating func defausse() -> Self {
+    public mutating func defausse() {
         self.estDefausse = true
         self.estRetourne = true
         Paquet.cartesDefaussees += 1
         Paquet.cartesRetournees += 1
-        return self
     }   
 
 }

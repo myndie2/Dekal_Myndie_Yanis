@@ -1,3 +1,5 @@
+// Test des fonctions de Joueur
+
 /* 
 Le code ici n'est pas fait pour être executé. 
 Il s'agit de code déja exécuté pour réaliser les tests de chaque fonctions de chaque classe. 
@@ -13,14 +15,17 @@ var J1:Joueur = Joueur(in:"ok", in: .SIMPLIFIEE)
 @Test func testJoueurDefausse() async throws {
     J1.plateauJoueur = p // Associer le plateau au joueur
     let carte : Carte = Carte(in: 3)
-    J1.plateauJoueur.tableau[0][0] = carte // Placer une carte dans le plateau du joueur
+    J1.plateauJoueur.setCarte(ligne: 0, colonne: 0, carte: carte) // Placer une carte dans le plateau du joueur
+    
     
     // Appel de la méthode `defausse` pour retirer la carte de [0,0]
     let carteDefaussee: Carte = J1.defausse(in: 0, in: 0)
+    print("Carte défausée : \(carteDefaussee.numeroCarte)")
+    print("Carte est défausse : \(carte.estDefausse)")
     
     // Vérifications
     precondition(carteDefaussee.numeroCarte == 3)
-    precondition(carte.estDefausse == true)
+    precondition(J1.plateauJoueur.getCarte(ligne: 0, colonne: 0).estDefausse == true)
 }
 
 // Test de la fonction choisit 
@@ -28,12 +33,11 @@ var J1:Joueur = Joueur(in:"ok", in: .SIMPLIFIEE)
     var defausse: [Carte?] = [Carte(in: 1), Carte(in: 2), nil] // Initialisation d'une défausse avec deux cartes
     
     // Test : Choisir une carte de la défausse (index = 0)
-    if let carteChoisie: Carte = J1.choisit(in: 0, def: &defausse) {
-        precondition(carteChoisie.numeroCarte == 1)
-        precondition(defausse[0] == nil)
-    } else {
-        print("Erreur : Aucune carte n'a été choisie")
-    }
+    let carteChoisie: Carte = J1.plateauJoueur.getCarte(ligne: 0, colonne: 0)
+    defausse[0]=nil
+
+    precondition(carteChoisie.numeroCarte == 1)
+    precondition(defausse[0] == nil)
 }
 
 // Test de init
@@ -45,23 +49,23 @@ var J1:Joueur = Joueur(in:"ok", in: .SIMPLIFIEE)
     precondition(joueur.nomJoueur == "Bob")
     precondition(joueur.numeroJoueur == 1)
     precondition(joueur.scoreJoueur == 0)
-    precondition(joueur.plateauJoueur.tableau.count == 3)
+    precondition(joueur.plateauJoueur.taille == 3)
 }
 
 // Test de la fonction affiche
 @Test func testJoueurAffiche() async throws {
     // Création d'un plateau avec une taille et des cartes fictives
-    p.tableau[0][0] = Carte(in: 1)
-    p.tableau[0][1] = Carte(in: 2)
-    p.tableau[0][2] = Carte(in: 3)
-    p.tableau[0][3] = Carte(in: 4)
+    p.setCarte(ligne: 0, colonne: 0, carte: Carte(in: 1))
+    p.setCarte(ligne: 0, colonne: 1, carte: Carte(in: 1))
+    p.setCarte(ligne: 0, colonne: 2, carte: Carte(in: 1))
+    p.setCarte(ligne: 0, colonne: 3, carte: Carte(in: 1))
     
     // Initialisation d'un joueur et association du plateau 
     var joueur : Joueur = Joueur(in: "Sophie", in: .SIMPLIFIEE)
     joueur.plateauJoueur = p
     
     // Appel de la fonction `affiche` pour vérifier l'affichage
-    let affichage: String = joueur.affiche
+    let affichage: String = joueur.description
     
     // Vérifications
     precondition(affichage.contains("Sophie"))

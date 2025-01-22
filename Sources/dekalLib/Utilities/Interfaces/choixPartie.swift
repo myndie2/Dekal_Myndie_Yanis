@@ -1,3 +1,6 @@
+// Ces fonctions demandent à l'utilisateur de choisir le type de partie et le nombre de joueur
+// en fonction du type de la partie
+
 // choixTypePartie() demande quel type de partie va être joué
 // redemande en cas de non conformité de la réponse
 // choixTypePartie -> TypePartie                                                 

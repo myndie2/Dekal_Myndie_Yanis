@@ -1,3 +1,7 @@
+// Ces fonctions permettent de gérer la création des joueur avec un nom qu'ils auront choisi
+// ainsi que le choix des cartes pendant la partie
+
+
 // choixNomJoueur(t) crée un joueur avec un nom, pour un type de partie t spécifique
 // choixNomJoueur: TypePartie -> Joueur
 public func choixNomJoueur(_ typePartie: TypePartie) -> Joueur {
@@ -40,7 +44,7 @@ public func choixCarteJoueur(joueur: inout Joueur) -> Carte{
     var x: Int? = nil
     var y: Int? = nil
     // taille du plateau du joueur
-    let n = joueur.plateauJoueur.tableau.count
+    let n = joueur.plateauJoueur.taille
     // boucle demandant à l'utilisateur de choisir une carte tant que l'entrée est invalide 
     while true {
         print("Entrez la ligne de la carte :")
@@ -144,7 +148,7 @@ func choixSensPossible(_ joueur:Joueur) -> [Sens]{
     // récupère la position du choix du joueur
     let choix = joueur.choixJoueur
     // taille du plateau
-    let n = joueur.plateauJoueur.tableau.count-1
+    let n = joueur.plateauJoueur.taille - 1
 
     // vérifie les positions possibles en fonction de la ligne et de la colonne
     if choix.0 == 0 {
