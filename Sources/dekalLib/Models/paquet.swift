@@ -8,11 +8,7 @@ public struct Paquet : PaquetProtocol, CustomStringConvertible{
     // cartes(p) représente le paquet de cartes
     // cartes : Paquet -> [Carte]
     // PréCondition : le paquet p doit être valide et contenir des cartes
-<<<<<<< Sources/dekalLib/Models/paquet.swift
-    var cartes : [Carte] 
-=======
     private var cartes : [Carte]
->>>>>>> Sources/dekalLib/Models/paquet.swift
 
     // cartesPosees(p) retourne le nombre de cartes posées
     // cartesPosees : Paquet -> Int
