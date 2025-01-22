@@ -101,17 +101,21 @@ while tour <= 16 {
                     //joueur i
                     //au tour 1 l'indice dans la liste des joueur correspond au numéro des joueurs.
                     var p1 = paquet.pioche(in: joueurs[i])
-                    print("\(joueurs[cardOrder[i].appartiensA!-1].nomJoueur) pioche un\(p1.defausse())")
+                    p1.defausse()
+                    print("\(joueurs[cardOrder[i].appartiensA!-1].nomJoueur) pioche un\(p1)")
                     //joueur j
                     var p2 = paquet.pioche(in: joueurs[j])
-                    print("\(joueurs[cardOrder[j].appartiensA!-1].nomJoueur) pioche un\(p2.defausse())")
+                    p2.defausse()
+                    print("\(joueurs[cardOrder[j].appartiensA!-1].nomJoueur) pioche un\(p2)")
                     while p1 == p2 {
                         //joueur i
                         p1 = paquet.pioche(in: joueurs[i])
-                        print("\(joueurs[cardOrder[i].appartiensA!-1].nomJoueur) pioche un\(p1.defausse())")
+                        p1.defausse()
+                        print("\(joueurs[cardOrder[i].appartiensA!-1].nomJoueur) pioche un\(p1)")
                         //joueur j
                         p2 = paquet.pioche(in: joueurs[j])
-                        print("\(joueurs[cardOrder[j].appartiensA!-1].nomJoueur) pioche un\(p2.defausse())")
+                        p2.defausse()
+                        print("\(joueurs[cardOrder[j].appartiensA!-1].nomJoueur) pioche un\(p2)")
                     }
                     if p1 > p2{
                         let tmp = cardOrder[i]
