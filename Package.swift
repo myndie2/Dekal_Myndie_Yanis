@@ -9,7 +9,8 @@ let package = Package(
         .library(name: "dekalLib", targets: ["dekalLib"]),
         .executable(name: "dekalComplete", targets: ["dekalComplete"]),
         .executable(name: "dekalStandard", targets: ["dekalStandard"]),
-        .executable(name: "dekalSimplifiee", targets: ["dekalSimplifiee"])
+        .executable(name: "dekalSimplifiee", targets: ["dekalSimplifiee"]),
+        .executable(name: "dekalAmelioree", targets: ["dekalAmelioree"])
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -32,6 +33,12 @@ let package = Package(
             dependencies: [
                 "dekalLib"
             ]
+        ),
+        .executableTarget(
+            name: "dekalAmelioree",
+            dependencies: [
+                "dekalLib"
+            ] 
         ),
         .testTarget(
             name: "dekalTests",

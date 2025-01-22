@@ -7,7 +7,7 @@
 // résultat: TypePartie 
 public func choixTypePartie()-> TypePartie {
     // affiche un message pour demander le type de la partie choisi
-    print("choisissez un type de partie.")
+    print("choisissez un type de partie : ",terminator: "")
     // récupération de la réponse de l'utilisateur
     var choixTypePartie : String? = readLine()
 
@@ -39,15 +39,30 @@ public func choixNombreJoueur(in typePartie : TypePartie) -> Int {
         // si le type de partie est standard, amélioré ou complet
         case .STANDARD,.AMELIOREE,.COMPLETE:
             // demande à l'utilisateur de choisir un nombre de joueur entre 2 et 4
-            print("choisissez un nombre de joueur compris entre 2 et 4")
+            print("choisissez un nombre de joueur compris entre 2 et 4 : ",terminator: "")
             // récupère la réponse de l'utilisateur
             var choixNombre : Int? = Int(readLine()!)
 
             // tant que le nombre de joueur retourné n'est pas 2,3 ou 4, on redemande
             while choixNombre != 2 && choixNombre != 3 && choixNombre != 4 {
                 print("entrez un chiffre entre 2 et 4")
+                print("choisissez un nombre de joueur compris entre 2 et 4 : ",terminator: "")
                 choixNombre = Int(readLine()!)
             } // arret :  choixNombre = 2,3 ou 4
             return choixNombre!
     }
+}
+
+public func choixNombreManche() -> Int {
+    // demande à l'utilisateur de choisir un nombre de joueur entre 2 et 4
+    print("choisissez un nombre manches à jouer : ",terminator: "")
+    // récupère la réponse de l'utilisateur
+    var choixNombre : Int? = Int(readLine() ?? "0")
+
+    // tant que le nombre de joueur retourné n'est pas 2,3 ou 4, on redemande
+    while let n: Int = choixNombre ,n <= 0 {
+        print("entrez un nombre positif supérieur à zéro.")
+        choixNombre = Int(readLine() ?? "0")
+    } // arret :  choixNombre = 2,3 ou 4
+    return choixNombre!
 }
