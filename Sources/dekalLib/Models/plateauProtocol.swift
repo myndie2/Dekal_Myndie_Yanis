@@ -1,14 +1,12 @@
 // Le type Plateau implémente un plateau de jeu sous la forme d'une matrice de cartes, avec des méthodes pour gérer les cartes,
 // calculer les points, effectuer des déplacements dans les directions spécifiées
 
-protocol PlateauProtocol{
+protocol PlateauProtocol : CustomStringConvertible{
 
-// ------------------------Fonctions d'accès - propriété--------------------------
+// ------------------------Fonctions d'accès - propriété-------------------------
 
-    // tableau(p) retourne une matrice représentant l'état du plateau p
-    // tableau: Plateau -> [[Carte]]
-    // PréCondition : Le plateau est un tableau rempli de cartes
-    var tableau : [[Carte]] {set get}
+    // taille du plateau
+    var taille : Int {get}
 
     // calculPointPlateau(p) calcul le nombre total de point sur le plateau p
     // calculPointPlateau: Plateau -> Int
@@ -19,12 +17,7 @@ protocol PlateauProtocol{
     // estPlein: Plateau -> Bool
     // précondition : le plateau est un tableau de cartes
     // postcondition : retourne true si toutes les cases sont occupées, false sinon
-    var estPlein : Bool {get}
-
-    // affiche(p) affiche le plateau p sous forme d'une chaine
-    // affiche: Plateau -> String
-    // Précondition : le tableau est initialisé
-    var affiche : String {get}  
+    var estPlein : Bool {get} 
 
 
 // ------------------------Fonctions d'accès - requête--------------------------
@@ -46,6 +39,10 @@ protocol PlateauProtocol{
 
  
 // --------------------------Fonctions de modifications-------------------------
+
+    //setCarte(p,l,c,carte) place carte à la ligne l et la colonne c du plateau p. 
+    //précondition : ligne et colonne compris entre 0 et taille
+    mutating func setCarte(ligne:Int,colonne:Int,carte:Carte)
 
     // defausseCarte(l, c) défausse la carte situé à la ligne l et la colonne c
     // defausseCarte: Int x Int -> Plateau

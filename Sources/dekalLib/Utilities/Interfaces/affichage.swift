@@ -10,7 +10,7 @@ public func afficherGrillesCoteACote(_ grilles : [Joueur])-> String {
     var splitGrilles : [[Substring]] = [[Substring]](repeating: [], count: grilles.count)
     // découpage de chaque grille en sous chaine pour un affichage ligne par ligne
     for i in 0..<splitGrilles.count{
-        splitGrilles[i] = grilles[i].affiche.split(separator: "\n")
+        splitGrilles[i] = grilles[i].description.split(separator: "\n")
     }
     // combine les lignes correspondantes de chaque grille en une seule chaine
     for i in 0..<splitGrilles[0].count{ 
@@ -35,9 +35,9 @@ public func afficheDefausse(_ defausse:[Carte?])-> String{
     // parcourt des cartes de la defausse pour construire les bordures et le contenu
     for i in 0..<defausse.count {
         if defausse[i] != nil {
-            bordureHaut += String(repeating: "─", count: defausse[i]!.affiche.count)
-            centre += "│" + defausse[i]!.affiche
-            bordureBas += String(repeating: "─", count: defausse[i]!.affiche.count)
+            bordureHaut += String(repeating: "─", count: defausse[i]!.description.count)
+            centre += "│" + defausse[i]!.description
+            bordureBas += String(repeating: "─", count: defausse[i]!.description.count)
         }else{
             bordureHaut += String(repeating: "─", count: 3)
             centre += "│" + "   "

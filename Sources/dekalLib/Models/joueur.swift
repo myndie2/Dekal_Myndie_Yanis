@@ -1,7 +1,7 @@
 // Le type Joueur représente un participant à une partie de jeu, celui-ci est doté d'un identifiant unique,
 // d'un plateau personnel, d'un nom, d'un score ainsi que de fonctionnalités pour suivre et gérer ses actions pendant le jeu
 
-public struct Joueur: JoueurProtocol {
+public struct Joueur: JoueurProtocol,CustomStringConvertible {
 
 // ------------------------Fonctions d'accès - propriété--------------------------
 
@@ -34,16 +34,16 @@ public struct Joueur: JoueurProtocol {
 
     // affiche(j) affiche une représentation textuelle du joueur j
     // affiche : Joueur -> String
-    public var affiche: String {
+    public var description: String {
         var str: String
         // calcul des espaces à ajouter avant et après le nom pour centrer le nom du joueur
-        str = String(repeating: " ", count: plateauJoueur.affiche.count/(2*plateauJoueur.tableau.count+1) / 2 - self.nomJoueur.count / 2)
+        str = String(repeating: " ", count: ( (4 * plateauJoueur.taille - self.nomJoueur.count + 1)) / 2)
         // ajout du nom du joueur centré dans la chaîne
         str += self.nomJoueur
         // ajout d'espaces après le nom pour compléter le centrage
-        str += String(repeating: " ", count: plateauJoueur.affiche.count/(2*plateauJoueur.tableau.count+1) / 2 - self.nomJoueur.count / 2) + "\n"
+        str += String(repeating: " ", count: ( (4 * plateauJoueur.taille - self.nomJoueur.count + 1)) / 2) + "\n"
         // affichage du plateau du joueur sous le nom du joueur
-        str += self.plateauJoueur.affiche
+        str += self.plateauJoueur.description
         return str
     }
     
@@ -78,10 +78,10 @@ public struct Joueur: JoueurProtocol {
     public mutating func defausse(in ligne: Int, in colonne: Int) -> Carte {
         // mise à jour du choix de la ligne et de la colonne
         self.choixJoueur = (ligne,colonne)
-        // on retire la carte du plateau
+        // on défausse la carte.
         self.plateauJoueur.defausseCarte(ligne: ligne, colonne: colonne)
         // on retourne la carte defaussee
-        return self.plateauJoueur.tableau[ligne][colonne]
+        return self.plateauJoueur.getCarte(ligne:ligne,colonne:colonne)
     } 
 
     // pousse(j, c, s) pousse une carte c dans le sens s sur le plateau du joueur j

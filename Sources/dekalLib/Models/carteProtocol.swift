@@ -1,7 +1,8 @@
 // Ce type représente une carte associée à un numéro unique compris entre 1 et 10
 // tout en gérant ces différents états (posé, retourné, defaussé) ainsi que son association éventuelle à un joueur
 
-protocol CarteProcotol{
+protocol CarteProcotol : CustomStringConvertible{
+
 
 // ------------------------Fonctions d'accès - propriété--------------------------
 
@@ -33,12 +34,7 @@ protocol CarteProcotol{
     // appartiensA : Carte -> Joueur?
     // Précondition: peut etre nil si la carte n'est pas associée à un joueur
     // PostCondition: après l'appel à pose(), on stocke le numéro du joueur associé
-    var appartiensA : Int? {get set} 
-
-    // affiche(c) retourne une chaine représentant l'état de la carte c
-    // affiche: Carte -> String 
-    var affiche : String {get}   
-
+    var appartiensA : Int? {get set}  
 
 // --------------------------Fonction de création--------------------------
 
@@ -67,6 +63,6 @@ protocol CarteProcotol{
     // PostCondition: estDefausse == true
     //                estRetourne == true
     //                incrémente Paquet.cartesDefaussees et Paquet.cartesRetournees de 1
-    mutating func defausse() -> Self
+    mutating func defausse()
 
 }
