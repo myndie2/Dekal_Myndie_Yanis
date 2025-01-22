@@ -6,7 +6,7 @@
 // choixNomJoueur: TypePartie -> Joueur
 public func choixNomJoueur(_ typePartie: TypePartie) -> Joueur {
     // on demande au joueur de choisir un nom
-    print("choississez un nom.")
+    print("choississez un nom : ",terminator: "")
     // on récupère la réponse du joueur 
     var choixNom : String? = readLine()! 
     // tant que l'utilisateur ne rentre pas de nom, on lui redemande son nom
@@ -26,7 +26,7 @@ public func demanderNomsJoueurs(nombreJoueurs: Int, typePartie: TypePartie) -> [
     var joueur: [Joueur] = [Joueur](repeating: Joueur(in: "", in: typePartie), count: nombreJoueurs)
     Joueur.NombreJoueurCree -= 1
     for i: Int in 0..<nombreJoueurs {
-        print("Entrez le nom du joueur \(i + 1):")
+        print("Entrez le nom du joueur \(i + 1): ",terminator: "")
         // lecture de l'entrée de l'utilisateur, si un nom est fourni, on l'utilise pour créer le joueur
         if let nom: String = readLine() {
             joueur[i] = Joueur(in: nom, in: typePartie)
@@ -47,7 +47,7 @@ public func choixCarteJoueur(joueur: inout Joueur) -> Carte{
     let n = joueur.plateauJoueur.taille
     // boucle demandant à l'utilisateur de choisir une carte tant que l'entrée est invalide 
     while true {
-        print("Entrez la ligne de la carte :")
+        print("Entrez la ligne de la carte : ",terminator: "")
         if let inputX = readLine(), let valeurX = Int(inputX), valeurX >= 0, valeurX < n {
             // si l'entrée est valide, on assigne la valeur de x
             x = valeurX
@@ -57,7 +57,7 @@ public func choixCarteJoueur(joueur: inout Joueur) -> Carte{
             continue
         }
         // demande à l'utilisateur de saisir la colonne de la carte
-        print("Entrez la colonne de la carte :")
+        print("Entrez la colonne de la carte : ",terminator: " ")
         if let inputY = readLine(), let valeurY = Int(inputY), valeurY >= 0, valeurY < n {
             // si l'entrée est valide, on assigne la valeur de y
             y = valeurY
@@ -86,7 +86,7 @@ public func choixDefausseJoueur(_ defausse: inout [Carte?], _ joueur: inout Joue
     var x: Int? = nil
     // on redemande une saisie tant que la carte qui est choisie est nulle
     while r == nil {
-        print("Entrez l'index de la carte que vous souhaitez choisir :")
+        print("Entrez l'index de la carte que vous souhaitez choisir : ",terminator: "")
         // si l'index est valide
         if let input = readLine(), let index = Int(input), index >= 0, index < defausse.count {
             // on verifie si la carte existe à cet index
