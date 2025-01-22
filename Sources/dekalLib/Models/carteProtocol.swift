@@ -59,6 +59,6 @@ protocol CarteProcotol : CustomStringConvertible{
     // PostCondition: estDefausse == true
     //                estRetourne == true
     //                incrémente Paquet.cartesDefaussees et Paquet.cartesRetournees de 1
-    mutating func defausse() -> Self
+    mutating func defausse()
 
 }
