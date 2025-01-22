@@ -75,7 +75,7 @@ public struct Joueur: JoueurProtocol,CustomStringConvertible {
     public mutating func defausse(in ligne: Int, in colonne: Int) -> Carte {
         // mise à jour du choix de la ligne et de la colonne
         self.choixJoueur = (ligne,colonne)
-        // on retire la carte du plateau
+        // on défausse la carte.
         self.plateauJoueur.defausseCarte(ligne: ligne, colonne: colonne)
         // on retourne la carte defaussee
         return self.plateauJoueur.getCarte(ligne:ligne,colonne:colonne)
