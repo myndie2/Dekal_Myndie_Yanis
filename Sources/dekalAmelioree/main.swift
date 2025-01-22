@@ -85,7 +85,7 @@ while manche <= nombreManche {
             print("\u{001b}[30;47m") 
 
             //demande au joueur de choisir une carte
-            print("\(jk.nomJoueur), Choisissez votre carte, Tour \(tour)/16")
+            print("\(jk.nomJoueur), Choisissez votre carte, Tour \(tour)/16, Manche \(manche)/\(nombreManche)")
             // le joueur choisit une carte
             // de 0 à 3 pour ligne et colonne
             var carte: Carte = choixCarteJoueur(joueur: &jk)
