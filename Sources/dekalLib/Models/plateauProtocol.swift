@@ -1,3 +1,6 @@
+// Le type Plateau implémente un plateau de jeu sous la forme d'une matrice de cartes, avec des méthodes pour gérer les cartes,
+// calculer les points, effectuer des déplacements dans les directions spécifiées
+
 protocol PlateauProtocol : CustomStringConvertible{
 
 // ------------------------Fonctions d'accès - propriété-------------------------

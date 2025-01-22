@@ -1,3 +1,6 @@
+// Le type Joueur représente un participant à une partie de jeu, celui-ci est doté d'un identifiant unique,
+// d'un plateau personnel, d'un nom, d'un score ainsi que de fonctionnalités pour suivre et gérer ses actions pendant le jeu
+
 public struct Joueur: JoueurProtocol,CustomStringConvertible {
 
 // ------------------------Fonctions d'accès - propriété--------------------------

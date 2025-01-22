@@ -38,6 +38,12 @@ Suivez les instructions affichées à l’écran pour :
 * Configurer le nombre de joueurs 
 * Effectuer les actions de jeu (choix et placement des cartes) 
 
+#### **Choix de la carte :**
+Lorsque vous êtes invité à entrer la ligne ou la colonne de la carte que vous souhaitez choisir, gardez à l'esprit que les indices commencent à **0** et non à **1**. 
+
+#### **Choix du sens de déplacement de la carte :**
+Lorsqu'il vous est demandé de choisir le sens dans lequel vous souhaitez pousser votre carte, vous devez entrer le mot correspondant en **minuscules**. 
+
 Le programme calcule automatiquement les scores à la fin de la partie et affiche le vainqueur.
 
 ## **Étapes de développement**
@@ -78,6 +84,15 @@ Pour une documentation technique complète, consultez:
 [Spécifications fonctionnelles](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/wikis/Sp%C3%A9cification-fonctionnelle)
 
 #### **Organisation des fichiers :**
+Le projet est structuré de la manière suivante :
+- **Source** : 
+  - `dekal` qui inclut la fonction `main`. 
+  - `dekalLib` contient deux sous-répertoires :
+    - **models** : Ce dossier regroupe tous les types utilisés dans le projet.
+    - **utilities** : Ce répertoire inclut un fichier `interface` et contient également les différentes énumérations utilisées dans le projet.
+
+- **Test** : 
+  - Le répertoire `test` est situé au même niveau que `source` et contient des fichiers de test dédiés à chaque fonction présente dans le projet. 
 
 ## **Organisation du projet**
 Pour suivre la progression, reportez-vous à :   [Déroulement du projet](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/wikis/D%C3%A9roulement-du-projet)

@@ -1,3 +1,7 @@
+// Ces fonctions permettent un affichage des plateau des joueurs côte à côte, ainsi que la défausse des cartes
+// Elles gèrent un affichage en fonction de la taille du terminal et des choix des joueurs pendant la partie
+
+
 // afficherGrillesCoteACote(g) retourne une chaîne représentant plusieurs grilles côte à côte
 // afficherGrillesCoteACote : [Joueur] -> String
 // précondition: chaque joueur doit avoir un plateau initialisé avec des données valides

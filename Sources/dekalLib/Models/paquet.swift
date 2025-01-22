@@ -1,3 +1,6 @@
+// Le type Paquet représente un ensemble de cartes dans une partie de jeu
+// Il gère sa création, son mélange, la distribution et la pioche 
+
 public struct Paquet : PaquetProtocol, CustomStringConvertible{
 
 // ------------------------Fonctions d'accès - propriété--------------------------
@@ -5,7 +8,11 @@ public struct Paquet : PaquetProtocol, CustomStringConvertible{
     // cartes(p) représente le paquet de cartes
     // cartes : Paquet -> [Carte]
     // PréCondition : le paquet p doit être valide et contenir des cartes
+<<<<<<< Sources/dekalLib/Models/paquet.swift
+    var cartes : [Carte] 
+=======
     private var cartes : [Carte]
+>>>>>>> Sources/dekalLib/Models/paquet.swift
 
     // cartesPosees(p) retourne le nombre de cartes posées
     // cartesPosees : Paquet -> Int
@@ -85,7 +92,7 @@ public struct Paquet : PaquetProtocol, CustomStringConvertible{
     public mutating func melange() {  
         // on prend une copie du paquet pour effectuer le melange
         var carteMelangees: [Carte] = cartes  
-    for i: Int in 0..<carteMelangees.count { 
+        for i: Int in 0..<carteMelangees.count { 
             // cette ligne génére une valeur aléatoire entre 0 et carteMelangees.count - i
             let randomInt: Int = Int.random(in: 0..<(carteMelangees.count - i))
             // index aléatoire de la carte à echanger avec la carte i 

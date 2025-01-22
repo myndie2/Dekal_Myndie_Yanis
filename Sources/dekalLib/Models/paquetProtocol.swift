@@ -1,3 +1,6 @@
+// Le type Paquet représente un ensemble de cartes dans une partie de jeu
+// Il gère sa création, son mélange, la distribution et la pioche 
+
 protocol PaquetProtocol : CustomStringConvertible{
 
 // ------------------------Fonctions d'accès - propriété--------------------------
