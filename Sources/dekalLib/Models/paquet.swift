@@ -25,8 +25,8 @@ public struct Paquet : PaquetProtocol, CustomStringConvertible{
     // PréCondition : le paquet p est initialisé 
     static var cartesRetournees : Int = 0 
 
-    // affiche(p) retourne une chaîne représentant l'état actuel des cartes dans le paquet
-    // affiche : Paquet -> String
+    // description(p) retourne une chaîne représentant l'état actuel des cartes dans le paquet
+    // description : Paquet -> String
     // PréCondition : le paquet p est initialisé
     public var description:String { 
         // initialisation d'une chaine qui contiendra l'affichage des cartes

@@ -87,6 +87,8 @@ public func affichePartie(_ grilles : [Joueur],_ defausse: [Carte?]) -> String{
     }
 }
 
+// afficheChoixPossible(c) affiche les sens possible s pour pousser la carte
+// affichePartie : [Sens] -> String
 public func afficheChoixPossible(_ choix:[Sens]) -> String{
     var s: String = ""
     for i: Sens in choix{

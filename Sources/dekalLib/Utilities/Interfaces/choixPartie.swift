@@ -53,6 +53,10 @@ public func choixNombreJoueur(in typePartie : TypePartie) -> Int {
     }
 }
 
+
+// choixNombreManche() demande le nombre de manche que l'utilisateur souhaite
+// choixNombreManche: -> Int 
+// résultat : nombreDeJoueur >= 1
 public func choixNombreManche() -> Int {
     // demande à l'utilisateur de choisir un nombre de joueur entre 2 et 4
     print("choisissez un nombre manches à jouer : ",terminator: "")
