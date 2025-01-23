@@ -154,8 +154,8 @@ public struct Plateau : CustomStringConvertible,PlateauProtocol {
 
     // getCarte(p, l, c) récupère la carte située à la ligne l et à la colonne c du plateau p
     // getCarte: Plateau x (Int, Int) -> Carte
-    // Précondition : 0 <= ligne < tableau.count
-    //                0 <= colonne < tableau.count
+    // Précondition : 0 <= ligne < plateau.taille
+    //                0 <= colonne < plateau.taille
     public func getCarte(ligne: Int, colonne: Int) -> Carte  {
         // retourne la carte à la position donnée
         return self.tableau[ligne][colonne] 
@@ -176,14 +176,18 @@ public struct Plateau : CustomStringConvertible,PlateauProtocol {
 
 // --------------------------Fonctions de modifications--------------------------
 
+    // setCarte(p, l, c, carte) modifie la carte située à la ligne l et à la colonne c du plateau p par la carte carte
+    // setCarte: Plateau x (Int, Int) x Carte -> Plateau
+    // Précondition : 0 <= ligne < plateau.taille
+    //                0 <= colonne < plateau.taille
     public mutating func setCarte(ligne: Int,colonne : Int,carte : Carte) {
         self.tableau[ligne][colonne] = carte
     }
 
     // defausseCarte(l, c) défausse la carte situé à la ligne l et la colonne c
     // defausseCarte: Int x Int -> Plateau
-    // PréCondition : 0 <= ligne < tableau.count 
-    //                0 <= colonne < tableau.count
+    // PréCondition : 0 <= ligne < plateau.taille 
+    //                0 <= colonne < plateau.taille
     // PostCondition : La carte à la position spécifiée est défaussée
     public mutating func defausseCarte(ligne:Int,colonne:Int){
         // appelle la méthode defausse 
@@ -192,8 +196,8 @@ public struct Plateau : CustomStringConvertible,PlateauProtocol {
     
     // pousse(ca, l, c, s) déplace la carte c dans le sens s donné (Haut, Bas, Gauche, Droite) à la ligne l et à la colonne c                           
     // pousse: Carte x Int x Int x Sens) -> Plateau
-    // PréCondition : 0 <= ligne < tableau.count
-    //                0 <= colonne < tableau.count
+    // PréCondition : 0 <= ligne < plateau.taille
+    //                0 <= colonne < plateau.taille
     //                sens est une direction valide
     // PostCondition : La carte est déplacée selon le sens spécifié (Haut, Bas, Gauche, Droite)
     public mutating func pousse(in carte:Carte,in ligne:Int,in colonne:Int,in sens:Sens) -> Self {
