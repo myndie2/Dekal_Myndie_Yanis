@@ -32,7 +32,7 @@ Consultez les règles officielles:
    - **Le joueur avec le score le plus bas gagne.**
 
 ## **Déroulement du jeu** 
-Lancez le programme. 
+Lancez le programme en écrivant "swift run {plusieurs choix}". Les différents choix sont dekalSimplifiee, dekalStandard, dekalComplete et dekalAmelioree. 
 
 Suivez les instructions affichées à l’écran pour : 
 * Configurer le nombre de joueurs 
