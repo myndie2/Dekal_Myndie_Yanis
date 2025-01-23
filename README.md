@@ -89,7 +89,7 @@ Le projet est réalisé en plusieurs versions progressives pour intégrer les di
   - 8 pour 3 joueurs.
   - 6 pour 2 joueurs.
 
-> [Version Améliorée](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/releases/v2.0.0)
+> [Version Améliorée](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/releases/v2.0.1)
 
 ## **Architecture du code**
 Pour une documentation technique complète, consultez:
