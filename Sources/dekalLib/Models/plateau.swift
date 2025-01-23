@@ -83,8 +83,8 @@ public struct Plateau : CustomStringConvertible,PlateauProtocol {
     }
 
 
-    // affiche(p) affiche le plateau p sous forme d'une chaine
-    // affiche: Plateau -> String
+    // description(p) affiche le plateau p sous forme d'une chaine
+    // description: Plateau -> String
     // Précondition : le tableau est initialisé
     public var description : String {
         // on récupère le nombre de ligne dans le plateau                                            
