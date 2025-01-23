@@ -31,6 +31,17 @@ Consultez les règles officielles:
    - Chaque joueur additionne les valeurs des cartes restantes dans sa grille.  
    - **Le joueur avec le score le plus bas gagne.**
 
+## **Installation**
+  Installez [Swift](https://www.swift.org/install/) sur votre pc.
+  Téléchargez la release que vous souhaitez et lancer la commande dans le dossier extrait :
+  ```swift
+  swift run [dekalSimplifiee|dekalStandard|dekalComplete|dekalAmelioree]
+  ```   
+  **ou**
+
+  Téléchargez les executables directement sur les releases et jouez !
+
+
 ## **Déroulement du jeu** 
 Lancez le programme en écrivant "swift run {plusieurs choix}". Les différents choix sont dekalSimplifiee, dekalStandard, dekalComplete et dekalAmelioree. 
 
@@ -78,6 +89,7 @@ Le projet est réalisé en plusieurs versions progressives pour intégrer les di
   - 8 pour 3 joueurs.
   - 6 pour 2 joueurs.
 
+> [Version Améliorée](https://gitlab.polytech.umontpellier.fr/yanis.niaussat/dekal-myndie_yanis/-/releases/v2.0.0)
 
 ## **Architecture du code**
 Pour une documentation technique complète, consultez:
